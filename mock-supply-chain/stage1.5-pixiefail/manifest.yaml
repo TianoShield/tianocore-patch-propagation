@@ -1,0 +1,21 @@
+schema_version: 0.1
+patch:
+  id: CVE-2023-45234
+  title: "NetworkPkg/UefiPxeBcDxe: SECURITY PATCH CVE-2023-45234 (PixieFail Bug #6)"
+  upstream_pre_commit:  "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^"
+  upstream_post_commit: "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7"
+  file: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+  function: "PxeBcHandleDhcp6Offer"
+  diff_size_loc: 71
+upstream:
+  pre:  upstream/pre/PxeBcDhcp6.c
+  post: upstream/post/PxeBcDhcp6.c
+vendors:
+  - id: backport-twin
+    path: downstream/backport-twin
+    semantic_case: verbatim-backport
+    expected_verdict: ALREADY_PATCHED
+  - id: function-absent
+    path: downstream/function-absent
+    semantic_case: function-absent
+    expected_verdict: NOT_APPLICABLE

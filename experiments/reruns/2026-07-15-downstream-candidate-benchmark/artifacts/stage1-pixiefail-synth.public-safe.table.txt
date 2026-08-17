@@ -1,0 +1,11 @@
+
+=== Patch propagation report: CVE-2023-45234 (PxeBcHandleDhcp6Offer) ===
+  upstream pre : 1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^
+  upstream post: 1b53515d53d303166b2bbd31e2cc7f16fd0aecd7
+
+  target                                     source path  verdict           analyzer      conf  
+  -----------------------------------------  -----------  ----------------  ------------  ------
+  renamed-vulnerable (local prepared input)  —            VULNERABLE        tree-sitter   high  
+  extra-statement (local prepared input)     —            UNCERTAIN         tree-sitter   low   
+
+  Summary: 1 VULNERABLE, 1 UNCERTAIN

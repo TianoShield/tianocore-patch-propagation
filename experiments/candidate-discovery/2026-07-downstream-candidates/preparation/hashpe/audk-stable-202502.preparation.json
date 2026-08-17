@@ -1,0 +1,29 @@
+{
+  "candidate_id": "audk-stable-202502",
+  "cve": "CVE-2024-38797",
+  "discovery_status": "TARGET_FOUND_EXACT_PATH",
+  "extraction_method": "git show <commit>:<path>",
+  "function": "HashPeImageByType",
+  "function_present_in_target": true,
+  "generated_at": "2026-07-14T23:38:55Z",
+  "input_kind": "authentic",
+  "manifest": "manifest.yaml",
+  "prepared_path": "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/audk-stable-202502/DxeImageVerificationLib.c",
+  "repository": {
+    "url": "https://github.com/acidanthera/audk"
+  },
+  "requested_ref": "f57172652dc48efac882d0cde416676e4fe4f05a",
+  "resolved_ref": "f57172652dc48efac882d0cde416676e4fe4f05a",
+  "schema_version": "1.0",
+  "search_attempts": [
+    {
+      "matches": [
+        "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c"
+      ],
+      "query": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+      "strategy": "exact_path"
+    }
+  ],
+  "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+  "source_sha256": "841f3d0a0b51b427ad9fa21e8489a1d24594d40a6f025f14e19f4b3ac2688cae"
+}

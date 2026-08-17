@@ -1,0 +1,362 @@
+{
+  "candidates": [
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/acidanthera/audk/commit/a77501f29dccb99679a92efb39783414ca700fb3",
+        "ok": true,
+        "sha": "a77501f29dccb99679a92efb39783414ca700fb3"
+      },
+      "candidate_id": "audk-master-divergent",
+      "repo_slug": "acidanthera/audk",
+      "repository": {
+        "archived": false,
+        "default_branch": "master",
+        "fork": false,
+        "ok": true,
+        "pushed_at": "2026-03-16T10:08:40Z"
+      },
+      "repository_kind": "standalone",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "a77501f29dccb99679a92efb39783414ca700fb3",
+      "retrieved_at": "2026-07-14T23:16:44Z",
+      "upstream_commit": {
+        "http_status": 422,
+        "ok": false
+      }
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/acidanthera/audk/commit/650eb934f1999218202f5ac20f64f2b1d2b85781",
+        "ok": true,
+        "sha": "650eb934f1999218202f5ac20f64f2b1d2b85781"
+      },
+      "candidate_id": "audk-stable-202311",
+      "repo_slug": "acidanthera/audk",
+      "repository": {
+        "archived": false,
+        "default_branch": "master",
+        "fork": false,
+        "ok": true,
+        "pushed_at": "2026-03-16T10:08:40Z"
+      },
+      "repository_kind": "standalone",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "650eb934f1999218202f5ac20f64f2b1d2b85781",
+      "retrieved_at": "2026-07-14T23:16:46Z",
+      "upstream_commit": {
+        "http_status": 422,
+        "ok": false
+      }
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/acidanthera/audk/commit/f57172652dc48efac882d0cde416676e4fe4f05a",
+        "ok": true,
+        "sha": "f57172652dc48efac882d0cde416676e4fe4f05a"
+      },
+      "candidate_id": "audk-stable-202502",
+      "repo_slug": "acidanthera/audk",
+      "repository": {
+        "archived": false,
+        "default_branch": "master",
+        "fork": false,
+        "ok": true,
+        "pushed_at": "2026-03-16T10:08:40Z"
+      },
+      "repository_kind": "standalone",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "f57172652dc48efac882d0cde416676e4fe4f05a",
+      "retrieved_at": "2026-07-14T23:16:47Z",
+      "upstream_commit": {
+        "http_status": 422,
+        "ok": false
+      }
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/Dasharo/edk2/commit/0655f6f1831d6ef2f26db1c5b6a40e8b06a98496",
+        "ok": true,
+        "sha": "0655f6f1831d6ef2f26db1c5b6a40e8b06a98496"
+      },
+      "candidate_id": "dasharo-main",
+      "repo_slug": "Dasharo/edk2",
+      "repository": {
+        "archived": false,
+        "default_branch": "dasharo",
+        "fork": false,
+        "ok": true,
+        "pushed_at": "2026-07-07T18:28:05Z"
+      },
+      "repository_kind": "standalone",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "0655f6f1831d6ef2f26db1c5b6a40e8b06a98496",
+      "retrieved_at": "2026-07-14T23:16:49Z",
+      "upstream_commit": {
+        "http_status": 422,
+        "ok": false
+      }
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/linuxboot/edk2/commit/e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+        "ok": true,
+        "sha": "e0c25066b7a457ad309f91f53fe139eba27e9fa3"
+      },
+      "candidate_id": "linuxboot-uefipayload",
+      "compare": {
+        "ahead_by": 19,
+        "behind_by": 7581,
+        "html_url": "https://github.com/tianocore/edk2/compare/master...linuxboot:e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+        "merge_base_sha": "ef91b07388e1c0a50c604e5350eeda98428ccea6",
+        "ok": true,
+        "status": "diverged"
+      },
+      "repo_slug": "linuxboot/edk2",
+      "repository_kind": "fork-network",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+      "retrieved_at": "2026-07-14T23:16:50Z"
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/loongson/edk2/commit/2aff039da7a8443352f572cecb7ec8109455e7d8",
+        "ok": true,
+        "sha": "2aff039da7a8443352f572cecb7ec8109455e7d8"
+      },
+      "candidate_id": "loongson-master-rejected",
+      "compare": {
+        "ahead_by": 0,
+        "behind_by": 2244,
+        "html_url": "https://github.com/tianocore/edk2/compare/master...loongson:2aff039da7a8443352f572cecb7ec8109455e7d8",
+        "merge_base_sha": "2aff039da7a8443352f572cecb7ec8109455e7d8",
+        "ok": true,
+        "status": "behind"
+      },
+      "repo_slug": "loongson/edk2",
+      "repository_kind": "fork-network",
+      "repository_lineage": {
+        "disposition": "rejected",
+        "eligibility_basis": null,
+        "eligible": false,
+        "reason_code": "PURE_UPSTREAM_ANCESTOR"
+      },
+      "requested_sha": "2aff039da7a8443352f572cecb7ec8109455e7d8",
+      "retrieved_at": "2026-07-14T23:16:52Z"
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/andreiw/MacchiatoBin-edk2/commit/c3e27eea55225962ef886cf0918f7ea813af2a2c",
+        "ok": true,
+        "sha": "c3e27eea55225962ef886cf0918f7ea813af2a2c"
+      },
+      "candidate_id": "macchiatobin-armada",
+      "repo_slug": "andreiw/MacchiatoBin-edk2",
+      "repository": {
+        "archived": false,
+        "default_branch": "uefi-2.7-armada-18.12-andreiw",
+        "fork": false,
+        "ok": true,
+        "pushed_at": "2019-07-31T02:20:51Z"
+      },
+      "repository_kind": "standalone",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "c3e27eea55225962ef886cf0918f7ea813af2a2c",
+      "retrieved_at": "2026-07-14T23:16:53Z",
+      "upstream_commit": {
+        "http_status": 422,
+        "ok": false
+      }
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/microsoft/mu_basecore/commit/c1d27ab80d0e493f735c527edf559b9662c9a14c",
+        "ok": true,
+        "sha": "c1d27ab80d0e493f735c527edf559b9662c9a14c"
+      },
+      "candidate_id": "mu-basecore-release-202302",
+      "repo_slug": "microsoft/mu_basecore",
+      "repository": {
+        "archived": false,
+        "default_branch": "release/202511",
+        "fork": false,
+        "ok": true,
+        "pushed_at": "2026-07-13T21:20:23Z"
+      },
+      "repository_kind": "standalone",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "c1d27ab80d0e493f735c527edf559b9662c9a14c",
+      "retrieved_at": "2026-07-14T23:16:54Z",
+      "upstream_commit": {
+        "http_status": 422,
+        "ok": false
+      }
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/microsoft/mu_basecore/commit/5315549216a14e8b0f433af7012a99d6476afc31",
+        "ok": true,
+        "sha": "5315549216a14e8b0f433af7012a99d6476afc31"
+      },
+      "candidate_id": "mu-basecore-release-202511",
+      "repo_slug": "microsoft/mu_basecore",
+      "repository": {
+        "archived": false,
+        "default_branch": "release/202511",
+        "fork": false,
+        "ok": true,
+        "pushed_at": "2026-07-13T21:20:23Z"
+      },
+      "repository_kind": "standalone",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "5315549216a14e8b0f433af7012a99d6476afc31",
+      "retrieved_at": "2026-07-14T23:16:56Z",
+      "upstream_commit": {
+        "http_status": 422,
+        "ok": false
+      }
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/system76/edk2/commit/d542d4d0b13566f768af450fe2c66f6d812c67fa",
+        "ok": true,
+        "sha": "d542d4d0b13566f768af450fe2c66f6d812c67fa"
+      },
+      "candidate_id": "system76-vendor",
+      "compare": {
+        "ahead_by": 113,
+        "behind_by": 7093,
+        "html_url": "https://github.com/tianocore/edk2/compare/master...system76:d542d4d0b13566f768af450fe2c66f6d812c67fa",
+        "merge_base_sha": "7b4a99be8a39c12d3a7fc4b8db9f0eab4ac688d5",
+        "ok": true,
+        "status": "diverged"
+      },
+      "repo_slug": "system76/edk2",
+      "repository_kind": "fork-network",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "d542d4d0b13566f768af450fe2c66f6d812c67fa",
+      "retrieved_at": "2026-07-14T23:16:58Z"
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/timberland-sig/edk2/commit/a39eaf80e9b2234e385277ae893ac4f7322c0619",
+        "ok": true,
+        "sha": "a39eaf80e9b2234e385277ae893ac4f7322c0619"
+      },
+      "candidate_id": "timberland-sig-1.0-final",
+      "compare": {
+        "ahead_by": 20,
+        "behind_by": 5643,
+        "html_url": "https://github.com/tianocore/edk2/compare/master...timberland-sig:a39eaf80e9b2234e385277ae893ac4f7322c0619",
+        "merge_base_sha": "fff6d81270b57ee786ea18ad74f43149b9f03494",
+        "ok": true,
+        "status": "diverged"
+      },
+      "repo_slug": "timberland-sig/edk2",
+      "repository_kind": "fork-network",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "a39eaf80e9b2234e385277ae893ac4f7322c0619",
+      "retrieved_at": "2026-07-14T23:17:01Z"
+    },
+    {
+      "candidate_commit": {
+        "html_url": "https://github.com/worproject/edk2/commit/eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+        "ok": true,
+        "sha": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e"
+      },
+      "candidate_id": "worproject-sdmmc-dev",
+      "compare": {
+        "ahead_by": 2,
+        "behind_by": 4241,
+        "html_url": "https://github.com/tianocore/edk2/compare/master...worproject:eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+        "merge_base_sha": "d7d4f09ff815794761f84d06e307001afe6376c4",
+        "ok": true,
+        "status": "diverged"
+      },
+      "repo_slug": "worproject/edk2",
+      "repository_kind": "fork-network",
+      "repository_lineage": {
+        "disposition": "eligible",
+        "eligibility_basis": "repository_lineage",
+        "eligible": true,
+        "reason_code": null
+      },
+      "requested_sha": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+      "retrieved_at": "2026-07-14T23:17:03Z"
+    }
+  ],
+  "gh_api_command_templates": {
+    "candidate_commit": [
+      "gh",
+      "api",
+      "/repos/{OWNER}/{REPO}/commits/{TARGET_SHA}"
+    ],
+    "compare": [
+      "gh",
+      "api",
+      "/repos/tianocore/edk2/compare/master...{OWNER}:{TARGET_SHA}"
+    ],
+    "repository": [
+      "gh",
+      "api",
+      "/repos/{OWNER}/{REPO}"
+    ],
+    "upstream_commit": [
+      "gh",
+      "api",
+      "/repos/tianocore/edk2/commits/{TARGET_SHA}"
+    ]
+  },
+  "manifest": "experiments/candidate-discovery/2026-07-downstream-candidates/candidates.yaml",
+  "schema_version": "0.1",
+  "upstream_repo": "tianocore/edk2"
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tianoshield.local/schema/report-list-v0.2.schema.json",
+  "title": "TianoShield patch-propagation report list v0.2",
+  "description": "Top-level array emitted by the CLI: one report per manifest argument.",
+  "type": "array",
+  "items": { "$ref": "report-v0.2.schema.json" }
+}

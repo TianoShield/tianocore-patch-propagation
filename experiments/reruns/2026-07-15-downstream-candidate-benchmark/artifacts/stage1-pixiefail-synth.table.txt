@@ -1,0 +1,12 @@
+
+=== Patch propagation report: CVE-2023-45234 (PxeBcHandleDhcp6Offer) ===
+  upstream pre : ../stage1.5-pixiefail/upstream/pre/PxeBcDhcp6.c
+  upstream post: ../stage1.5-pixiefail/upstream/post/PxeBcDhcp6.c
+
+  target                  semantic case           verdict           expected          ok?   analyzer      conf  
+  ----------------------  ----------------------  ----------------  ----------------  ----  ------------  ------
+  renamed-vulnerable      renamed-locals          VULNERABLE        VULNERABLE        ✓     tree-sitter   high  
+  extra-statement         extra-noop-statement    UNCERTAIN         UNCERTAIN         ✓     tree-sitter   low   
+
+  Summary: 1 VULNERABLE, 1 UNCERTAIN
+  ALL EXPECTATIONS MET

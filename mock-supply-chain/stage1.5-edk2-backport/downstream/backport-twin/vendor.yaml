@@ -1,0 +1,6 @@
+id: backport-twin
+semantic_case: verbatim-backport
+expected_verdict: ALREADY_PATCHED
+source: tianocore/edk2 commit 2dcdb41 (semantically identical to upstream-post 5f08635)
+notes: |
+  Stage 1.5 vendor in the mock supply chain for CVE-2024-38797 / HashPeImageByType.

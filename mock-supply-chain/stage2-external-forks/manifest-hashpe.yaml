@@ -1,0 +1,30 @@
+schema_version: 0.2
+patch:
+  id: CVE-2024-38797-stage2-external-forks
+  title: "Stage 2 external-fork discovery for CVE-2024-38797 / HashPeImageByType"
+  upstream_pre_commit: "5f08635ee7c176f78f788aa6528b43f18536a80b^"
+  upstream_post_commit: "5f08635ee7c176f78f788aa6528b43f18536a80b"
+  file: "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c"
+  function: "HashPeImageByType"
+upstream:
+  pre: upstream/pre/HashPeImageByType.c
+  post: upstream/post/HashPeImageByType.c
+# Discovery-negative targets. The downstream `*.c` files are SYNTHETIC absence
+# stubs, not extracted fork source: the target function/path was not found by an
+# exact tree search at the refs below (manual `grep`, recorded 2026-06-08 in
+# discovery-notes.md). The engine therefore validates its absence-reporting path
+# here; it does not itself re-read the real fork tree. The refs were confirmed to
+# exist read-only on 2026-06-30 (see ../../experiments/reruns/.../ref-verification.md).
+vendors:
+  - id: coreboot-head
+    path: downstream/coreboot-head
+    repo: "https://github.com/coreboot/coreboot"  # GitHub mirror of review.coreboot.org
+    ref: "515ca3fe62"
+    semantic_case: external-tree-function-absent
+    expected_verdict: NOT_APPLICABLE
+  - id: edk2-platforms-head
+    path: downstream/edk2-platforms-head
+    repo: "https://github.com/tianocore/edk2-platforms"
+    ref: "b9567939d"
+    semantic_case: external-tree-function-absent
+    expected_verdict: NOT_APPLICABLE

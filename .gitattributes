@@ -1,0 +1,20 @@
+# Authentic vendored EDK II / downstream source is extracted byte-for-byte from
+# immutable upstream Git blobs (see experiments/.../preparation/*.preparation.json
+# and target-lineage.json). Many EDK II sources use CRLF line endings; the
+# recorded SHA-256 values depend on the exact bytes. Never normalize EOL or flag
+# whitespace on these paths, so the prepared files keep hash-matching their source
+# blobs and `git diff --check` stays clean.
+mock-supply-chain/stage2-downstream-benchmark/**/*.c -text -whitespace
+mock-supply-chain/stage2-downstream-benchmark/**/*.h -text -whitespace
+mock-supply-chain/**/*.c -text -diff
+mock-supply-chain/**/*.h -text -diff
+
+# Legacy reference documents and reports preserve their original CRLF bytes.
+PATCH_PROPAGATION.md -text -diff
+requirements.txt -text -diff
+reports/**/*.txt -text -diff
+
+# Rerun harness artifacts are generated output. The fixed-width table renderer
+# pads columns with trailing spaces; that is cosmetic and must not be flagged by
+# `git diff --check` or normalized.
+experiments/reruns/**/artifacts/** -whitespace

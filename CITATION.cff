@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the associated FTA 2026 paper and the Harvard Dataverse dataset."
+title: "SPIDER4TianoCore Patch-Propagation Evidence Artifact"
+type: software
+version: 0.3.2
+date-released: 2026-08-17
+repository-code: "https://github.com/TianoShield/tianocore-patch-propagation"
+authors:
+  - family-names: Baird
+    given-names: Laura
+    orcid: "https://orcid.org/0009-0002-0538-7366"
+    affiliation: "University of Colorado Colorado Springs"
+  - family-names: Haggitt
+    given-names: Devin
+    affiliation: "University of Colorado Colorado Springs"
+  - family-names: Boult
+    given-names: Terrance E.
+    affiliation: "University of Colorado Colorado Springs"
+  - family-names: Machiry
+    given-names: Aravind
+    affiliation: "Purdue University"
+  - family-names: Moin
+    given-names: Armin
+    orcid: "https://orcid.org/0000-0002-8484-7836"
+    affiliation: "Purdue University"
+preferred-citation:
+  type: conference-paper
+  title: "SPIDER4TianoCore: Enhancing Patch-Propagation for the TianoCore UEFI Firmware Development Ecosystem"
+  year: 2026
+  conference:
+    name: "International Workshop on Firmware Testing and Analysis (FTA 2026)"
+  authors:
+    - family-names: Baird
+      given-names: Laura
+    - family-names: Haggitt
+      given-names: Devin
+    - family-names: Boult
+      given-names: Terrance E.
+    - family-names: Machiry
+      given-names: Aravind
+    - family-names: Moin
+      given-names: Armin

@@ -1,0 +1,29 @@
+{
+  "candidate_id": "timberland-sig-1.0-final",
+  "cve": "CVE-2023-45234",
+  "discovery_status": "TARGET_FOUND_EXACT_PATH",
+  "extraction_method": "git show <commit>:<path>",
+  "function": "PxeBcHandleDhcp6Offer",
+  "function_present_in_target": true,
+  "generated_at": "2026-07-14T23:38:53Z",
+  "input_kind": "authentic",
+  "manifest": "manifest.yaml",
+  "prepared_path": "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/timberland-sig-1.0-final/PxeBcDhcp6.c",
+  "repository": {
+    "url": "https://github.com/timberland-sig/edk2"
+  },
+  "requested_ref": "a39eaf80e9b2234e385277ae893ac4f7322c0619",
+  "resolved_ref": "a39eaf80e9b2234e385277ae893ac4f7322c0619",
+  "schema_version": "1.0",
+  "search_attempts": [
+    {
+      "matches": [
+        "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+      ],
+      "query": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+      "strategy": "exact_path"
+    }
+  ],
+  "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+  "source_sha256": "6b3236136165d7305d2b774ae500b985cded148edc7444a91f1007b8abe90247"
+}

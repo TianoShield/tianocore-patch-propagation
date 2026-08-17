@@ -1,0 +1,6 @@
+id: verbatim-vulnerable
+semantic_case: verbatim
+expected_verdict: VULNERABLE
+source: synthesized from upstream/pre (5f08635^)
+notes: |
+  Stage 1 synthesized vendor. verbatim. Still vulnerable: did not receive the AuthDataSize > 1 guard.

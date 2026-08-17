@@ -1,0 +1,29 @@
+{
+  "candidate_id": "audk-master-divergent",
+  "cve": "CVE-2023-45234",
+  "discovery_status": "TARGET_FOUND_EXACT_PATH",
+  "extraction_method": "git show <commit>:<path>",
+  "function": "PxeBcHandleDhcp6Offer",
+  "function_present_in_target": true,
+  "generated_at": "2026-07-14T23:38:54Z",
+  "input_kind": "authentic",
+  "manifest": "manifest.yaml",
+  "prepared_path": "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/audk-master-divergent/PxeBcDhcp6.c",
+  "repository": {
+    "url": "https://github.com/acidanthera/audk"
+  },
+  "requested_ref": "a77501f29dccb99679a92efb39783414ca700fb3",
+  "resolved_ref": "a77501f29dccb99679a92efb39783414ca700fb3",
+  "schema_version": "1.0",
+  "search_attempts": [
+    {
+      "matches": [
+        "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+      ],
+      "query": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+      "strategy": "exact_path"
+    }
+  ],
+  "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+  "source_sha256": "70c48b33db0bb4e67d4300cf714cf63407917f2c6afb6ec5dd27e4b17819aae5"
+}

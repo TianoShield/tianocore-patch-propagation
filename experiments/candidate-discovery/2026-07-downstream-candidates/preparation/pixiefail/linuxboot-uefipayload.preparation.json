@@ -1,0 +1,29 @@
+{
+  "candidate_id": "linuxboot-uefipayload",
+  "cve": "CVE-2023-45234",
+  "discovery_status": "TARGET_FOUND_EXACT_PATH",
+  "extraction_method": "git show <commit>:<path>",
+  "function": "PxeBcHandleDhcp6Offer",
+  "function_present_in_target": true,
+  "generated_at": "2026-07-14T23:38:54Z",
+  "input_kind": "authentic",
+  "manifest": "manifest.yaml",
+  "prepared_path": "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/linuxboot-uefipayload/PxeBcDhcp6.c",
+  "repository": {
+    "url": "https://github.com/linuxboot/edk2"
+  },
+  "requested_ref": "e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+  "resolved_ref": "e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+  "schema_version": "1.0",
+  "search_attempts": [
+    {
+      "matches": [
+        "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+      ],
+      "query": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+      "strategy": "exact_path"
+    }
+  ],
+  "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+  "source_sha256": "3d1a380201ff7c35fa45ac8e82999b85be7ab427608480e1d7bfd2bc86d042e7"
+}

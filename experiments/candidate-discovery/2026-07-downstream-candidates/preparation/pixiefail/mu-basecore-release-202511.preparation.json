@@ -1,0 +1,29 @@
+{
+  "candidate_id": "mu-basecore-release-202511",
+  "cve": "CVE-2023-45234",
+  "discovery_status": "TARGET_FOUND_EXACT_PATH",
+  "extraction_method": "git show <commit>:<path>",
+  "function": "PxeBcHandleDhcp6Offer",
+  "function_present_in_target": true,
+  "generated_at": "2026-07-14T23:38:54Z",
+  "input_kind": "authentic",
+  "manifest": "manifest.yaml",
+  "prepared_path": "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-release-202511/PxeBcDhcp6.c",
+  "repository": {
+    "url": "https://github.com/microsoft/mu_basecore"
+  },
+  "requested_ref": "5315549216a14e8b0f433af7012a99d6476afc31",
+  "resolved_ref": "5315549216a14e8b0f433af7012a99d6476afc31",
+  "schema_version": "1.0",
+  "search_attempts": [
+    {
+      "matches": [
+        "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+      ],
+      "query": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+      "strategy": "exact_path"
+    }
+  ],
+  "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+  "source_sha256": "a42e7ad6c3928fafc62f28c7413ce968c4f8e915b5c55e56e196fa0953967269"
+}

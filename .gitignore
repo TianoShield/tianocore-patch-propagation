@@ -1,0 +1,46 @@
+# Build outputs
+build/
+dist/
+joern/bin/
+joern/testreport/
+executable.jar
+*.class
+*.jar
+
+# QAS/container dependency bootstrap output
+joern/lib/**/*.jar
+
+# Runtime / generated analysis artifacts
+output_graphs/
+references/
+references.reflib
+*.preprocess
+*.pyc
+__pycache__/
+.venv/
+*.egg-info/
+test_files/outcome*.json
+test_files/outcome*.log
+test_files/preprocessed_*.c
+mock-supply-chain/**/*.json
+mock-supply-chain/**/*.log
+
+# Generated propagation reports/artifacts (new convention: out/, not legacy reports/)
+out/
+
+# Local tooling / IDE state
+*.swp
+gumtree
+.idea/
+.vscode/
+.hermes/
+.DS_Store
+
+# Experiment scratch dirs
+experiments/projects/
+experiments/.ipynb_checkpoints/
+experiments/.files/
+
+# Rerun-harness local scan report (embeds machine-local leak patterns,
+# e.g. the runner's home directory); never commit it.
+experiments/reruns/**/leak-scan.txt

@@ -1,0 +1,32 @@
+schema_version: 0.2
+patch:
+  id: CVE-2023-45234-stage2-kraxel-edk2
+  title: "Stage 2 real downstream candidate: kraxel/edk2 PxeBcHandleDhcp6Offer"
+  advisory_ids:
+    - CVE-2023-45234
+  upstream_pre_commit: "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^"
+  upstream_post_commit: "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7"
+  upstream_pr: "https://github.com/tianocore/edk2/pull/5352"
+  downstream_repo: "https://github.com/kraxel/edk2"
+  file: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+  function: "PxeBcHandleDhcp6Offer"
+upstream:
+  pre: upstream/pre/PxeBcDhcp6.c
+  post: upstream/post/PxeBcDhcp6.c
+vendors:
+  - id: kraxel-pre
+    path: downstream/kraxel-pre
+    repo: "https://github.com/kraxel/edk2"
+    ref: "7c0ad2c33810ead45b7919f8f8d0e282dae52e71"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/kraxel/edk2/blob/7c0ad2c33810ead45b7919f8f8d0e282dae52e71/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: real-downstream-pre-fix-ref
+    expected_verdict: VULNERABLE
+  - id: kraxel-post
+    path: downstream/kraxel-post
+    repo: "https://github.com/kraxel/edk2"
+    ref: "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/kraxel/edk2/blob/1b53515d53d303166b2bbd31e2cc7f16fd0aecd7/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: real-downstream-post-fix-ref
+    expected_verdict: ALREADY_PATCHED

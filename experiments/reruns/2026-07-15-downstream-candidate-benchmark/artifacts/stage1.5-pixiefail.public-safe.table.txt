@@ -1,0 +1,11 @@
+
+=== Patch propagation report: CVE-2023-45234 (PxeBcHandleDhcp6Offer) ===
+  upstream pre : 1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^
+  upstream post: 1b53515d53d303166b2bbd31e2cc7f16fd0aecd7
+
+  target                                  source path                           verdict           analyzer      conf  
+  --------------------------------------  ------------------------------------  ----------------  ------------  ------
+  backport-twin (local prepared input)    NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  ALREADY_PATCHED   text          high  
+  function-absent (local prepared input)  NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  NOT_APPLICABLE    text+tree-sitter  high  
+
+  Summary: 1 ALREADY_PATCHED, 1 NOT_APPLICABLE

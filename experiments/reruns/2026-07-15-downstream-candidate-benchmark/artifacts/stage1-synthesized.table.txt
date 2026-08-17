@@ -1,0 +1,13 @@
+
+=== Patch propagation report: CVE-2024-38797 (HashPeImageByType) ===
+  upstream pre : ../stage1.5-edk2-backport/upstream/pre/HashPeImageByType.c
+  upstream post: ../stage1.5-edk2-backport/upstream/post/HashPeImageByType.c
+
+  target                  semantic case           verdict           expected          ok?   analyzer      conf  
+  ----------------------  ----------------------  ----------------  ----------------  ----  ------------  ------
+  verbatim-vulnerable     verbatim                VULNERABLE        VULNERABLE        ✓     text          high  
+  renamed-vulnerable      renamed-locals          VULNERABLE        VULNERABLE        ✓     tree-sitter   high  
+  reordered-vulnerable    reordered-decls         VULNERABLE        VULNERABLE        ✓     text          high  
+
+  Summary: 3 VULNERABLE
+  ALL EXPECTATIONS MET

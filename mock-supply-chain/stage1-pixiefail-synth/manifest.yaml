@@ -1,0 +1,16 @@
+schema_version: 0.1
+patch:
+  id: CVE-2023-45234
+  function: PxeBcHandleDhcp6Offer
+  upstream_pre_commit:  "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^"
+  upstream_post_commit: "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7"
+upstream_ref: ../stage1.5-pixiefail/upstream
+vendors:
+  - id: renamed-vulnerable
+    path: downstream/renamed-vulnerable
+    semantic_case: renamed-locals
+    expected_verdict: VULNERABLE
+  - id: extra-statement
+    path: downstream/extra-statement
+    semantic_case: extra-noop-statement
+    expected_verdict: UNCERTAIN

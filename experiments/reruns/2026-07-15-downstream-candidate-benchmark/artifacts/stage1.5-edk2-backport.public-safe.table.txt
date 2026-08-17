@@ -1,0 +1,11 @@
+
+=== Patch propagation report: CVE-2024-38797 (HashPeImageByType) ===
+  upstream pre : 5f08635ee7c176f78f788aa6528b43f18536a80b^
+  upstream post: 5f08635ee7c176f78f788aa6528b43f18536a80b
+
+  target                                  source path                                                            verdict           analyzer      conf  
+  --------------------------------------  ---------------------------------------------------------------------  ----------------  ------------  ------
+  backport-twin (local prepared input)    SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c  ALREADY_PATCHED   text          high  
+  function-absent (local prepared input)  SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c  NOT_APPLICABLE    text+tree-sitter  high  
+
+  Summary: 1 ALREADY_PATCHED, 1 NOT_APPLICABLE

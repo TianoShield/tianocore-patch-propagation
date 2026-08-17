@@ -1,0 +1,4 @@
+id: backport-twin
+semantic_case: verbatim-backport
+expected_verdict: ALREADY_PATCHED
+source: tianocore/edk2@1b53515 (PixieFail CVE-2023-45234 fix)

@@ -1,0 +1,21 @@
+
+=== Patch propagation report: CVE-2023-45234-stage2-downstream-benchmark (PxeBcHandleDhcp6Offer) ===
+  upstream pre : upstream/pre/PxeBcDhcp6.c
+  upstream post: upstream/post/PxeBcDhcp6.c
+
+  target                  semantic case           verdict           expected          ok?   analyzer      conf  
+  ----------------------  ----------------------  ----------------  ----------------  ----  ------------  ------
+  worproject-sdmmc-dev    authentic-downstream-exact-pre  VULNERABLE        VULNERABLE        ✓     tree-sitter   high  
+  timberland-sig-1.0-final  authentic-downstream-exact-pre  VULNERABLE        VULNERABLE        ✓     tree-sitter   high  
+  audk-stable-202311      authentic-downstream-exact-pre  VULNERABLE        VULNERABLE        ✓     tree-sitter   high  
+  mu-basecore-202302-pre  authentic-downstream-temporal-pre  VULNERABLE        VULNERABLE        ✓     tree-sitter   high  
+  system76-vendor         authentic-downstream-divergent-pre-patch  UNCERTAIN         UNCERTAIN         ✓     tree-sitter   low   
+  linuxboot-uefipayload   authentic-downstream-divergent-pre-patch  UNCERTAIN         UNCERTAIN         ✓     tree-sitter   low   
+  macchiatobin-armada     authentic-downstream-divergent-pre-patch  UNCERTAIN         UNCERTAIN         ✓     tree-sitter   low   
+  audk-master-divergent   authentic-downstream-exact-post  ALREADY_PATCHED   ALREADY_PATCHED   ✓     tree-sitter   high  
+  mu-basecore-202302-fix  authentic-downstream-temporal-fix  ALREADY_PATCHED   ALREADY_PATCHED   ✓     tree-sitter   high  
+  mu-basecore-202302-head  authentic-downstream-temporal-head  ALREADY_PATCHED   ALREADY_PATCHED   ✓     tree-sitter   high  
+  mu-basecore-release-202511  authentic-downstream-exact-post  ALREADY_PATCHED   ALREADY_PATCHED   ✓     tree-sitter   high  
+
+  Summary: 4 VULNERABLE, 4 ALREADY_PATCHED, 3 UNCERTAIN
+  ALL EXPECTATIONS MET

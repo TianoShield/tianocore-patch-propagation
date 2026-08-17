@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tianoshield.local/schema/report-v0.2.schema.json",
+  "title": "TianoShield patch-propagation run report v0.2",
+  "description": "One RunReport. The CLI emits a top-level array of these; see report-list-v0.2.schema.json.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "generated_at",
+    "mode",
+    "patch",
+    "inputs",
+    "targets",
+    "summary",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.2" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "description": "UTC ISO-8601 with Z suffix"
+    },
+    "mode": { "const": "advisory" },
+    "patch": {
+      "type": "object",
+      "required": ["id", "function"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "function": { "type": "string", "minLength": 1 },
+        "title": { "type": ["string", "null"] },
+        "file": { "type": ["string", "null"] },
+        "advisory_ids": { "type": "array", "items": { "type": "string" } },
+        "upstream_pre_commit": { "type": ["string", "null"] },
+        "upstream_post_commit": { "type": ["string", "null"] },
+        "upstream_pr": { "type": ["string", "null"] }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "description": "Local input provenance. Keys are always present; public-safe output sets them to null rather than omitting them.",
+      "required": ["manifest_path", "upstream_pre", "upstream_post"],
+      "properties": {
+        "manifest_path": { "type": ["string", "null"] },
+        "upstream_pre": { "type": ["string", "null"] },
+        "upstream_post": { "type": ["string", "null"] }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/target" }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["VULNERABLE", "ALREADY_PATCHED", "NOT_APPLICABLE", "UNCERTAIN"],
+      "properties": {
+        "VULNERABLE": { "type": "integer", "minimum": 0 },
+        "ALREADY_PATCHED": { "type": "integer", "minimum": 0 },
+        "NOT_APPLICABLE": { "type": "integer", "minimum": 0 },
+        "UNCERTAIN": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "verdict": {
+      "enum": ["VULNERABLE", "ALREADY_PATCHED", "NOT_APPLICABLE", "UNCERTAIN"]
+    },
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "analyzer_result": {
+      "type": "object",
+      "required": ["analyzer", "verdict", "confidence", "evidence", "diagnostics"],
+      "properties": {
+        "analyzer": { "type": "string" },
+        "verdict": { "$ref": "#/$defs/verdict" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "diagnostics": { "type": "object" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "id",
+        "verdict",
+        "confidence",
+        "chosen_analyzer",
+        "evidence",
+        "analyzer_results",
+        "repo",
+        "ref",
+        "source_path",
+        "local_path",
+        "recommended_human_action",
+        "limitations"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "verdict": { "$ref": "#/$defs/verdict" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "chosen_analyzer": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "analyzer_results": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/analyzer_result" }
+        },
+        "repo": { "type": ["string", "null"] },
+        "ref": { "type": ["string", "null"] },
+        "source_path": { "type": ["string", "null"] },
+        "local_path": {
+          "type": ["string", "null"],
+          "description": "Manifest-relative path of the analyzed file; null in public-safe output."
+        },
+        "semantic_case": { "type": ["string", "null"] },
+        "expected_verdict": {
+          "anyOf": [{ "$ref": "#/$defs/verdict" }, { "type": "null" }]
+        },
+        "matches_expectation": { "type": ["boolean", "null"] },
+        "recommended_human_action": { "type": "string", "minLength": 1 },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

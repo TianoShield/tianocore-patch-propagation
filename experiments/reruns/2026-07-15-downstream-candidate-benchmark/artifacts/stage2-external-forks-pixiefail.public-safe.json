@@ -1,0 +1,141 @@
+[
+  {
+    "schema_version": "0.2",
+    "run_id": "deterministic-stage2-external-forks-pixiefail",
+    "generated_at": "1970-01-01T00:00:00Z",
+    "mode": "advisory",
+    "patch": {
+      "id": "CVE-2023-45234-stage2-external-forks",
+      "function": "PxeBcHandleDhcp6Offer",
+      "title": "Stage 2 external-fork discovery for CVE-2023-45234 / PxeBcHandleDhcp6Offer",
+      "file": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+      "advisory_ids": [],
+      "upstream_pre_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^",
+      "upstream_post_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+      "upstream_pr": null
+    },
+    "inputs": {
+      "manifest_path": null,
+      "upstream_pre": null,
+      "upstream_post": null
+    },
+    "targets": [
+      {
+        "id": "coreboot-head",
+        "verdict": "NOT_APPLICABLE",
+        "confidence": "high",
+        "chosen_analyzer": "text+tree-sitter",
+        "evidence": [
+          "function `PxeBcHandleDhcp6Offer` not present in the prepared target file",
+          "function `PxeBcHandleDhcp6Offer` not found by tree-sitter in the prepared target file"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "NOT_APPLICABLE",
+            "confidence": "high",
+            "evidence": [
+              "function `PxeBcHandleDhcp6Offer` not present in the prepared target file"
+            ],
+            "diagnostics": {
+              "function_present": false,
+              "vendor_hash": "deaa4db3d3cdcf80",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "FUNCTION_ABSENT_IN_PREPARED_FILE"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "NOT_APPLICABLE",
+            "confidence": "high",
+            "evidence": [
+              "function `PxeBcHandleDhcp6Offer` not found by tree-sitter in the prepared target file"
+            ],
+            "diagnostics": {
+              "function_found": false,
+              "vendor_hash": null,
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "FUNCTION_ABSENT_IN_PREPARED_FILE"
+            }
+          }
+        ],
+        "repo": "https://github.com/coreboot/coreboot",
+        "ref": "515ca3fe62",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "No patch action suggested for this prepared target file; confirm the candidate file and repository search scope before closing the target.",
+        "limitations": [
+          "NOT_APPLICABLE means the affected function was absent from the provided prepared target file. It does not establish repository-wide absence and does not prove the vulnerability is globally irrelevant."
+        ]
+      },
+      {
+        "id": "edk2-platforms-head",
+        "verdict": "NOT_APPLICABLE",
+        "confidence": "high",
+        "chosen_analyzer": "text+tree-sitter",
+        "evidence": [
+          "function `PxeBcHandleDhcp6Offer` not present in the prepared target file",
+          "function `PxeBcHandleDhcp6Offer` not found by tree-sitter in the prepared target file"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "NOT_APPLICABLE",
+            "confidence": "high",
+            "evidence": [
+              "function `PxeBcHandleDhcp6Offer` not present in the prepared target file"
+            ],
+            "diagnostics": {
+              "function_present": false,
+              "vendor_hash": "968ca1b1fe78a9f4",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "FUNCTION_ABSENT_IN_PREPARED_FILE"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "NOT_APPLICABLE",
+            "confidence": "high",
+            "evidence": [
+              "function `PxeBcHandleDhcp6Offer` not found by tree-sitter in the prepared target file"
+            ],
+            "diagnostics": {
+              "function_found": false,
+              "vendor_hash": null,
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "FUNCTION_ABSENT_IN_PREPARED_FILE"
+            }
+          }
+        ],
+        "repo": "https://github.com/tianocore/edk2-platforms",
+        "ref": "b9567939d",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "No patch action suggested for this prepared target file; confirm the candidate file and repository search scope before closing the target.",
+        "limitations": [
+          "NOT_APPLICABLE means the affected function was absent from the provided prepared target file. It does not establish repository-wide absence and does not prove the vulnerability is globally irrelevant."
+        ]
+      }
+    ],
+    "summary": {
+      "VULNERABLE": 0,
+      "ALREADY_PATCHED": 0,
+      "NOT_APPLICABLE": 2,
+      "UNCERTAIN": 0
+    },
+    "limitations": [
+      "Tool confidence describes matcher evidence on the prepared file only; it is not confidence in exploitability, severity, patch correctness, repository-wide applicability, or release obligation.",
+      "Prepared-input analysis only; upstream inputs are extracted shims, not buildable EDK2 files. Target discovery/setup is measured separately."
+    ]
+  }
+]

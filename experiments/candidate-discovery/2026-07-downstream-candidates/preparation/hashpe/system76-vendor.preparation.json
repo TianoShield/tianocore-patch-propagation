@@ -1,0 +1,29 @@
+{
+  "candidate_id": "system76-vendor",
+  "cve": "CVE-2024-38797",
+  "discovery_status": "TARGET_FOUND_EXACT_PATH",
+  "extraction_method": "git show <commit>:<path>",
+  "function": "HashPeImageByType",
+  "function_present_in_target": true,
+  "generated_at": "2026-07-14T23:38:54Z",
+  "input_kind": "authentic",
+  "manifest": "manifest.yaml",
+  "prepared_path": "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/system76-vendor/DxeImageVerificationLib.c",
+  "repository": {
+    "url": "https://github.com/system76/edk2"
+  },
+  "requested_ref": "d542d4d0b13566f768af450fe2c66f6d812c67fa",
+  "resolved_ref": "d542d4d0b13566f768af450fe2c66f6d812c67fa",
+  "schema_version": "1.0",
+  "search_attempts": [
+    {
+      "matches": [
+        "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c"
+      ],
+      "query": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+      "strategy": "exact_path"
+    }
+  ],
+  "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+  "source_sha256": "7564096b2ed263d414de8933da526e6c555ef191c7fbba107d05baf795dd52f7"
+}

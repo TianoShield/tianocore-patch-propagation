@@ -1,0 +1,12 @@
+
+=== Patch propagation report: CVE-2024-38797-stage2-mu-tiano-plus (HashPeImageByType) ===
+  upstream pre : upstream/pre/HashPeImageByType.c
+  upstream post: upstream/post/HashPeImageByType.c
+
+  target                  semantic case           verdict           expected          ok?   analyzer      conf  
+  ----------------------  ----------------------  ----------------  ----------------  ----  ------------  ------
+  mu-tiano-plus-parent    real-downstream-parent-ref  ALREADY_PATCHED   ALREADY_PATCHED   ✓     tree-sitter   high  
+  mu-tiano-plus-post      real-downstream-cherry-pick  UNCERTAIN         UNCERTAIN         ✓     tree-sitter   low   
+
+  Summary: 1 ALREADY_PATCHED, 1 UNCERTAIN
+  ALL EXPECTATIONS MET

@@ -1,0 +1,29 @@
+{
+  "candidate_id": "macchiatobin-armada",
+  "cve": "CVE-2024-38797",
+  "discovery_status": "TARGET_FOUND_EXACT_PATH",
+  "extraction_method": "git show <commit>:<path>",
+  "function": "HashPeImageByType",
+  "function_present_in_target": true,
+  "generated_at": "2026-07-14T23:38:55Z",
+  "input_kind": "authentic",
+  "manifest": "manifest.yaml",
+  "prepared_path": "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/macchiatobin-armada/DxeImageVerificationLib.c",
+  "repository": {
+    "url": "https://github.com/andreiw/MacchiatoBin-edk2"
+  },
+  "requested_ref": "c3e27eea55225962ef886cf0918f7ea813af2a2c",
+  "resolved_ref": "c3e27eea55225962ef886cf0918f7ea813af2a2c",
+  "schema_version": "1.0",
+  "search_attempts": [
+    {
+      "matches": [
+        "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c"
+      ],
+      "query": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+      "strategy": "exact_path"
+    }
+  ],
+  "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+  "source_sha256": "a79f15e60020a497cc4c87165f5de50b5b788462475561d30a924ea9c24ab9c3"
+}

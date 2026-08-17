@@ -1,0 +1,119 @@
+schema_version: 0.2
+patch:
+  id: CVE-2023-45234-stage2-downstream-benchmark
+  title: "Stage 2 authentic downstream benchmark: PxeBcHandleDhcp6Offer"
+  advisory_ids:
+    - CVE-2023-45234
+  upstream_pre_commit: "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^"
+  upstream_post_commit: "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7"
+  upstream_pr: "https://github.com/tianocore/edk2/pull/5352"
+  downstream_repo: "multiple authentic downstream repositories; see vendors"
+  file: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+  function: "PxeBcHandleDhcp6Offer"
+upstream:
+  pre: upstream/pre/PxeBcDhcp6.c
+  post: upstream/post/PxeBcDhcp6.c
+
+# UNCERTAIN rows below are documented abstentions by the whole-function matcher
+# on structurally divergent functions, not analyzer failures. The manual
+# ground_truth recorded in candidate provenance is authoritative.
+vendors:
+  - id: worproject-sdmmc-dev
+    path: downstream/worproject-sdmmc-dev
+    repo: "https://github.com/worproject/edk2"
+    ref: "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/worproject/edk2/blob/eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-exact-pre
+    expected_verdict: VULNERABLE
+    ground_truth: pre-patch
+  - id: timberland-sig-1.0-final
+    path: downstream/timberland-sig-1.0-final
+    repo: "https://github.com/timberland-sig/edk2"
+    ref: "a39eaf80e9b2234e385277ae893ac4f7322c0619"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/timberland-sig/edk2/blob/a39eaf80e9b2234e385277ae893ac4f7322c0619/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-exact-pre
+    expected_verdict: VULNERABLE
+    ground_truth: pre-patch
+  - id: audk-stable-202311
+    path: downstream/audk-stable-202311
+    repo: "https://github.com/acidanthera/audk"
+    ref: "650eb934f1999218202f5ac20f64f2b1d2b85781"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/acidanthera/audk/blob/650eb934f1999218202f5ac20f64f2b1d2b85781/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-exact-pre
+    expected_verdict: VULNERABLE
+    ground_truth: pre-patch
+  - id: mu-basecore-202302-pre
+    path: downstream/mu-basecore-202302-pre
+    repo: "https://github.com/microsoft/mu_basecore"
+    ref: "69ca9315e61353e0fb8a572aa9ff07c717540eac"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/microsoft/mu_basecore/blob/69ca9315e61353e0fb8a572aa9ff07c717540eac/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-temporal-pre
+    expected_verdict: VULNERABLE
+    ground_truth: pre-patch
+  - id: system76-vendor
+    path: downstream/system76-vendor
+    repo: "https://github.com/system76/edk2"
+    ref: "d542d4d0b13566f768af450fe2c66f6d812c67fa"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/system76/edk2/blob/d542d4d0b13566f768af450fe2c66f6d812c67fa/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-divergent-pre-patch
+    expected_verdict: UNCERTAIN
+    ground_truth: pre-patch
+  - id: linuxboot-uefipayload
+    path: downstream/linuxboot-uefipayload
+    repo: "https://github.com/linuxboot/edk2"
+    ref: "e0c25066b7a457ad309f91f53fe139eba27e9fa3"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/linuxboot/edk2/blob/e0c25066b7a457ad309f91f53fe139eba27e9fa3/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-divergent-pre-patch
+    expected_verdict: UNCERTAIN
+    ground_truth: pre-patch
+  - id: macchiatobin-armada
+    path: downstream/macchiatobin-armada
+    repo: "https://github.com/andreiw/MacchiatoBin-edk2"
+    ref: "c3e27eea55225962ef886cf0918f7ea813af2a2c"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/andreiw/MacchiatoBin-edk2/blob/c3e27eea55225962ef886cf0918f7ea813af2a2c/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-divergent-pre-patch
+    expected_verdict: UNCERTAIN
+    ground_truth: pre-patch
+  - id: audk-master-divergent
+    path: downstream/audk-master-divergent
+    repo: "https://github.com/acidanthera/audk"
+    ref: "a77501f29dccb99679a92efb39783414ca700fb3"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/acidanthera/audk/blob/a77501f29dccb99679a92efb39783414ca700fb3/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-exact-post
+    expected_verdict: ALREADY_PATCHED
+    ground_truth: patched-equivalent
+  - id: mu-basecore-202302-fix
+    path: downstream/mu-basecore-202302-fix
+    repo: "https://github.com/microsoft/mu_basecore"
+    ref: "f44f0fef6e79c7cf4aa88df38ff03216b80b47fd"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/microsoft/mu_basecore/blob/f44f0fef6e79c7cf4aa88df38ff03216b80b47fd/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-temporal-fix
+    expected_verdict: ALREADY_PATCHED
+    ground_truth: patched-equivalent
+  - id: mu-basecore-202302-head
+    path: downstream/mu-basecore-202302-head
+    repo: "https://github.com/microsoft/mu_basecore"
+    ref: "c1d27ab80d0e493f735c527edf559b9662c9a14c"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/microsoft/mu_basecore/blob/c1d27ab80d0e493f735c527edf559b9662c9a14c/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-temporal-head
+    expected_verdict: ALREADY_PATCHED
+    ground_truth: patched-equivalent
+  - id: mu-basecore-release-202511
+    path: downstream/mu-basecore-release-202511
+    repo: "https://github.com/microsoft/mu_basecore"
+    ref: "5315549216a14e8b0f433af7012a99d6476afc31"
+    source_path: "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    original_source_url: "https://github.com/microsoft/mu_basecore/blob/5315549216a14e8b0f433af7012a99d6476afc31/NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c"
+    semantic_case: authentic-downstream-exact-post
+    expected_verdict: ALREADY_PATCHED
+    ground_truth: patched-equivalent

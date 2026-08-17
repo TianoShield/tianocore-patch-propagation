@@ -1,0 +1,457 @@
+schema_version: "0.1"
+upstream:
+  repo: https://github.com/tianocore/edk2
+  branch: master
+patches:
+  CVE-2023-45234:
+    function: PxeBcHandleDhcp6Offer
+    source_path: NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c
+    upstream_post_commit: 1b53515d53d303166b2bbd31e2cc7f16fd0aecd7
+  CVE-2024-38797:
+    function: HashPeImageByType
+    source_path: SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c
+    upstream_post_commit: 5f08635ee7c176f78f788aa6528b43f18536a80b
+candidates:
+  - id: worproject-sdmmc-dev
+    repo: https://github.com/worproject/edk2
+    repo_slug: worproject/edk2
+    requested_ref: sdmmc-dev
+    resolved_sha: eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e
+    repository_kind: fork-network
+    functions:
+      - CVE-2023-45234
+      - CVE-2024-38797
+    repository_lineage:
+      method: github_compare
+      status: eligible
+    target_lineage:
+      CVE-2023-45234:
+        relationship: exact_pre
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary]
+          adjudicator: claude
+          concurrence: single-reviewer
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "PixieFail marker: raw AllocateZeroPool(OpLen)+CopyMem; see TARGET_LINEAGE_REVIEW.md."
+      CVE-2024-38797:
+        relationship: exact_pre
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary]
+          adjudicator: claude
+          concurrence: single-reviewer
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "HashPe marker: AuthData+1 read lacks AuthDataSize>1 guard; see TARGET_LINEAGE_REVIEW.md."
+    operational_relevance:
+      status: claimed
+      evidence: exact SHA reported as submodule-pinned by worproject/rpi5-uefi
+    discovery_note: >-
+      PRE_PATCH hypothesis for both functions; live consumer-pinned relevance.
+    inclusion:
+      status: core
+      tier: "1"
+
+  - id: timberland-sig-1.0-final
+    repo: https://github.com/timberland-sig/edk2
+    repo_slug: timberland-sig/edk2
+    requested_ref: timberland_1.0_final
+    resolved_sha: a39eaf80e9b2234e385277ae893ac4f7322c0619
+    repository_kind: fork-network
+    functions:
+      - CVE-2023-45234
+      - CVE-2024-38797
+    repository_lineage:
+      method: github_compare
+      status: eligible
+    target_lineage:
+      CVE-2023-45234:
+        relationship: exact_pre
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary]
+          adjudicator: claude
+          concurrence: single-reviewer
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "PixieFail marker: raw AllocateZeroPool(OpLen)+CopyMem; see TARGET_LINEAGE_REVIEW.md."
+      CVE-2024-38797:
+        relationship: exact_pre
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary]
+          adjudicator: claude
+          concurrence: single-reviewer
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "HashPe marker: AuthData+1 read lacks AuthDataSize>1 guard; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: >-
+      PRE_PATCH hypothesis for both functions; ecosystem diversity and an
+      actively maintained NVMe-oF tree.
+    inclusion:
+      status: core
+      tier: "1"
+
+  - id: system76-vendor
+    repo: https://github.com/system76/edk2
+    repo_slug: system76/edk2
+    requested_ref: system76
+    resolved_sha: d542d4d0b13566f768af450fe2c66f6d812c67fa
+    repository_kind: fork-network
+    functions:
+      - CVE-2023-45234
+      - CVE-2024-38797
+    repository_lineage:
+      method: github_compare
+      status: eligible
+    target_lineage:
+      CVE-2023-45234:
+        relationship: divergent_pre_patch
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary, codex-independent]
+          adjudicator: claude
+          concurrence: unanimous
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "PixieFail marker: raw AllocateZeroPool(OpLen)+CopyMem; see TARGET_LINEAGE_REVIEW.md."
+      CVE-2024-38797:
+        relationship: ast_pre_equivalent
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary]
+          adjudicator: claude
+          concurrence: single-reviewer
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "HashPe marker: AuthData+1 read lacks AuthDataSize>1 guard; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: >-
+      PRE_PATCH hypothesis for both functions; substantial vendor divergence.
+    inclusion:
+      status: core
+      tier: "1"
+
+  - id: dasharo-main
+    repo: https://github.com/Dasharo/edk2
+    repo_slug: Dasharo/edk2
+    requested_ref: dasharo
+    resolved_sha: 0655f6f1831d6ef2f26db1c5b6a40e8b06a98496
+    repository_kind: standalone
+    functions:
+      - CVE-2024-38797
+    repository_lineage:
+      method: upstream_commit_lookup
+      status: eligible
+    target_lineage:
+      CVE-2024-38797:
+        relationship: exact_pre
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary]
+          adjudicator: claude
+          concurrence: single-reviewer
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "HashPe marker: AuthData+1 read lacks AuthDataSize>1 guard; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: >-
+      HashPe PRE_PATCH hypothesis; active standalone firmware tree. At discovery
+      time PixieFail appeared patched via the upstream SHA, so it is not listed
+      as a target function for this snapshot, subject to Task 7 audit.
+    inclusion:
+      status: core
+      tier: "1"
+
+  - id: mu-basecore-release-202302
+    repo: https://github.com/microsoft/mu_basecore
+    repo_slug: microsoft/mu_basecore
+    requested_ref: release/202302
+    resolved_sha: c1d27ab80d0e493f735c527edf559b9662c9a14c
+    repository_kind: standalone
+    functions:
+      - CVE-2023-45234
+    repository_lineage:
+      method: upstream_commit_lookup
+      status: eligible
+    target_lineage:
+      CVE-2023-45234:
+        relationship: exact_post
+        patch_origin: independent_cherry_pick
+        manual_patch_state: patched-equivalent
+        ground_truth:
+          reviewers: [codex-primary, codex-independent]
+          adjudicator: claude
+          concurrence: unanimous
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "PixieFail marker: PxeBcCacheDnsServerAddresses with length validation; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: >-
+      PixieFail fix on this branch arrived via independent cherry-pick commit
+      f44f0fef6e79c7cf4aa88df38ff03216b80b47fd ("[Release/202302]
+      Cherry-Picks PixieFail vulnerability fixes for Bugs 1-7 (#739)",
+      non-upstream SHA); Task 6 builds the pre/fix/post temporal pair around
+      that commit (first parent = pre, fix commit, branch head c1d27ab8... if
+      reachable/relevant). Task 7 audit resolved the resolved_sha (branch head)
+      snapshot as exact_post / patched-equivalent with patch_origin
+      independent_cherry_pick; the pre/fix/head temporal triple is recorded
+      per-target in target-lineage.json and mu-basecore-202302-temporal-ancestry.json.
+    inclusion:
+      status: core
+      tier: "1"
+
+  - id: audk-master-divergent
+    repo: https://github.com/acidanthera/audk
+    repo_slug: acidanthera/audk
+    requested_ref: master
+    resolved_sha: a77501f29dccb99679a92efb39783414ca700fb3
+    repository_kind: standalone
+    functions:
+      - CVE-2023-45234
+      - CVE-2024-38797
+    repository_lineage:
+      method: upstream_commit_lookup
+      status: eligible
+    target_lineage:
+      CVE-2023-45234:
+        relationship: exact_post
+        patch_origin: upstream_sha
+        manual_patch_state: patched-equivalent
+        ground_truth:
+          reviewers: [codex-primary, codex-independent]
+          adjudicator: claude
+          concurrence: unanimous
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "PixieFail marker: PxeBcCacheDnsServerAddresses with length validation; see TARGET_LINEAGE_REVIEW.md."
+      CVE-2024-38797:
+        relationship: divergent_patched
+        patch_origin: unknown
+        manual_patch_state: patched-equivalent
+        ground_truth:
+          reviewers: [codex-primary, codex-independent]
+          adjudicator: claude
+          concurrence: unanimous
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "HashPe marker: AuthDataSize>1 guard protects the AuthData+1 read; structurally divergent and git blame was not consulted, so patch origin is unknown; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: >-
+      Divergent patched-equivalent hypothesis (SecurePE restructure); preferred
+      core divergent-patched case, pending audit.
+    inclusion:
+      status: core
+      tier: "1"
+
+  - id: mu-basecore-release-202511
+    repo: https://github.com/microsoft/mu_basecore
+    repo_slug: microsoft/mu_basecore
+    requested_ref: release/202511
+    resolved_sha: 5315549216a14e8b0f433af7012a99d6476afc31
+    repository_kind: standalone
+    functions:
+      - CVE-2023-45234
+      - CVE-2024-38797
+    repository_lineage:
+      method: upstream_commit_lookup
+      status: eligible
+    target_lineage:
+      CVE-2023-45234:
+        relationship: exact_post
+        patch_origin: upstream_sha
+        manual_patch_state: patched-equivalent
+        ground_truth:
+          reviewers: [codex-primary, codex-independent]
+          adjudicator: claude
+          concurrence: unanimous
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "PixieFail marker: PxeBcCacheDnsServerAddresses with length validation; see TARGET_LINEAGE_REVIEW.md."
+      CVE-2024-38797:
+        relationship: divergent_patched
+        patch_origin: unknown
+        manual_patch_state: patched-equivalent
+        ground_truth:
+          reviewers: [codex-primary, codex-independent]
+          adjudicator: claude
+          concurrence: unanimous
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "HashPe marker: AuthDataSize>1 guard protects the AuthData+1 read; structurally divergent and git blame was not consulted, so patch origin is unknown; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: >-
+      Divergent patched-equivalent fallback case, pending audit.
+    inclusion:
+      status: appendix
+      tier: "2"
+
+  - id: linuxboot-uefipayload
+    repo: https://github.com/linuxboot/edk2
+    repo_slug: linuxboot/edk2
+    requested_ref: uefipayload
+    resolved_sha: e0c25066b7a457ad309f91f53fe139eba27e9fa3
+    repository_kind: fork-network
+    functions:
+      - CVE-2023-45234
+      - CVE-2024-38797
+    repository_lineage:
+      method: github_compare
+      status: eligible
+    target_lineage:
+      CVE-2023-45234:
+        relationship: divergent_pre_patch
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary, codex-independent]
+          adjudicator: claude
+          concurrence: unanimous
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "PixieFail marker: raw AllocateZeroPool(OpLen)+CopyMem; see TARGET_LINEAGE_REVIEW.md."
+      CVE-2024-38797:
+        relationship: ast_pre_equivalent
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary]
+          adjudicator: claude
+          concurrence: single-reviewer
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "HashPe marker: AuthData+1 read lacks AuthDataSize>1 guard; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: Appendix candidate per initial prioritization.
+    inclusion:
+      status: appendix
+      tier: "2"
+
+  - id: audk-stable-202311
+    repo: https://github.com/acidanthera/audk
+    repo_slug: acidanthera/audk
+    requested_ref: audk-stable-202311
+    resolved_sha: 650eb934f1999218202f5ac20f64f2b1d2b85781
+    repository_kind: standalone
+    functions:
+      - CVE-2023-45234
+    repository_lineage:
+      method: upstream_commit_lookup
+      status: eligible
+    target_lineage:
+      CVE-2023-45234:
+        relationship: exact_pre
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary]
+          adjudicator: claude
+          concurrence: single-reviewer
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "PixieFail marker: raw AllocateZeroPool(OpLen)+CopyMem; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: Appendix candidate; PixieFail PRE_PATCH hypothesis.
+    inclusion:
+      status: appendix
+      tier: "2"
+
+  - id: audk-stable-202502
+    repo: https://github.com/acidanthera/audk
+    repo_slug: acidanthera/audk
+    requested_ref: audk-stable-202502
+    resolved_sha: f57172652dc48efac882d0cde416676e4fe4f05a
+    repository_kind: standalone
+    functions:
+      - CVE-2024-38797
+    repository_lineage:
+      method: upstream_commit_lookup
+      status: eligible
+    target_lineage:
+      CVE-2024-38797:
+        relationship: divergent_pre_patch
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary, codex-independent]
+          adjudicator: claude
+          concurrence: unanimous
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "HashPe marker: AuthData+1 read lacks AuthDataSize>1 guard; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: Appendix candidate; HashPe PRE_PATCH hypothesis.
+    inclusion:
+      status: appendix
+      tier: "2"
+
+  - id: macchiatobin-armada
+    repo: https://github.com/andreiw/MacchiatoBin-edk2
+    repo_slug: andreiw/MacchiatoBin-edk2
+    requested_ref: uefi-2.7-armada-18.12-andreiw
+    resolved_sha: c3e27eea55225962ef886cf0918f7ea813af2a2c
+    repository_kind: standalone
+    functions:
+      - CVE-2023-45234
+      - CVE-2024-38797
+    repository_lineage:
+      method: upstream_commit_lookup
+      status: eligible
+    target_lineage:
+      CVE-2023-45234:
+        relationship: divergent_pre_patch
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary, codex-independent]
+          adjudicator: claude
+          concurrence: unanimous
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "PixieFail marker: raw AllocateZeroPool(OpLen)+CopyMem; see TARGET_LINEAGE_REVIEW.md."
+      CVE-2024-38797:
+        relationship: ast_pre_equivalent
+        patch_origin: no_patch
+        manual_patch_state: pre-patch
+        ground_truth:
+          reviewers: [codex-primary]
+          adjudicator: claude
+          concurrence: single-reviewer
+          confidence: high
+          review_timestamp_utc: "2026-07-15T04:05:18Z"
+          evidence: "HashPe marker: AuthData+1 read lacks AuthDataSize>1 guard; see TARGET_LINEAGE_REVIEW.md."
+    discovery_note: >-
+      Appendix candidate; historical (2019) Marvell Armada tree.
+    inclusion:
+      status: appendix
+      tier: "2"
+
+  - id: loongson-master-rejected
+    repo: https://github.com/loongson/edk2
+    repo_slug: loongson/edk2
+    requested_ref: master
+    resolved_sha: 2aff039da7a8443352f572cecb7ec8109455e7d8
+    repository_kind: fork-network
+    functions:
+      - CVE-2023-45234
+      - CVE-2024-38797
+    repository_lineage:
+      method: github_compare
+      status: rejected
+    target_lineage:
+      CVE-2023-45234:
+        relationship: unknown
+      CVE-2024-38797:
+        relationship: unknown
+    discovery_note: >-
+      Eligibility-negative control. Target functions were never audited.
+    inclusion:
+      status: rejected
+      tier: "rejected"
+      reason_code: PURE_UPSTREAM_ANCESTOR
+      evidence: >-
+        github_compare tianocore/edk2
+        master...loongson:2aff039da7a8443352f572cecb7ec8109455e7d8
+        returned ahead_by=0 at discovery (2026-07-10/11); frozen evidence to be
+        captured in Task 3 evidence/github-summary.json

@@ -1,0 +1,38 @@
+[project]
+name = "tianoshield-propagate"
+version = "0.3.2"
+description = "Advisory-only patch-propagation analyzer for EDK2-derived trees"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0",
+  "tree-sitter>=0.23",
+  "tree-sitter-c>=0.23",
+]
+
+[project.scripts]
+tianoshield-propagate = "tianoshield_propagate.cli:main"
+tianoshield-prepare-local = "tianoshield_propagate.prepare:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "jsonschema>=4.18"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tianoshield_propagate"]
+exclude = ["**/__pycache__", "**/*.pyc"]
+
+# The published source distribution ships only the installable package and
+# package metadata. The surrounding repository (experiments, generated rerun
+# evidence, mock supply-chain fixtures, tests, legacy Java/Joern trees, and
+# internal research notes) is research material, not runtime code, and must
+# never be packaged. tests/test_packaging.py enforces this policy and scans
+# both archives for private paths and secret patterns.
+[tool.hatch.build.targets.sdist]
+only-include = ["src/tianoshield_propagate"]
+exclude = ["**/__pycache__", "**/*.pyc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

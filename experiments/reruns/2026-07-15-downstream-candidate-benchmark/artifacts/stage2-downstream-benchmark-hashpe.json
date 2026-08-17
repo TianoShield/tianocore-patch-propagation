@@ -1,0 +1,499 @@
+[
+  {
+    "schema_version": "0.2",
+    "run_id": "deterministic-stage2-downstream-benchmark-hashpe",
+    "generated_at": "1970-01-01T00:00:00Z",
+    "mode": "advisory",
+    "patch": {
+      "id": "CVE-2024-38797-stage2-downstream-benchmark",
+      "function": "HashPeImageByType",
+      "title": "Stage 2 authentic downstream benchmark: HashPeImageByType",
+      "file": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+      "advisory_ids": [
+        "CVE-2024-38797"
+      ],
+      "upstream_pre_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b^",
+      "upstream_post_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b",
+      "upstream_pr": null
+    },
+    "inputs": {
+      "manifest_path": "mock-supply-chain/stage2-downstream-benchmark/hashpe/manifest.yaml",
+      "upstream_pre": "upstream/pre/HashPeImageByType.c",
+      "upstream_post": "upstream/post/HashPeImageByType.c"
+    },
+    "targets": [
+      {
+        "id": "worproject-sdmmc-dev",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "909e33bcb0d94f70",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "aace07d66a2e18a2",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/worproject/edk2",
+        "ref": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": "downstream/worproject-sdmmc-dev/DxeImageVerificationLib.c",
+        "semantic_case": "authentic-downstream-exact-pre",
+        "expected_verdict": "VULNERABLE",
+        "matches_expectation": true,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "timberland-sig-1.0-final",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "5dcbe277a6ea9e2f",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "aace07d66a2e18a2",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/timberland-sig/edk2",
+        "ref": "a39eaf80e9b2234e385277ae893ac4f7322c0619",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": "downstream/timberland-sig-1.0-final/DxeImageVerificationLib.c",
+        "semantic_case": "authentic-downstream-exact-pre",
+        "expected_verdict": "VULNERABLE",
+        "matches_expectation": true,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "dasharo-main",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "909e33bcb0d94f70",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "aace07d66a2e18a2",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/Dasharo/edk2",
+        "ref": "0655f6f1831d6ef2f26db1c5b6a40e8b06a98496",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": "downstream/dasharo-main/DxeImageVerificationLib.c",
+        "semantic_case": "authentic-downstream-exact-pre",
+        "expected_verdict": "VULNERABLE",
+        "matches_expectation": true,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "system76-vendor",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "b5e57f213548cc93",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "aace07d66a2e18a2",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/system76/edk2",
+        "ref": "d542d4d0b13566f768af450fe2c66f6d812c67fa",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": "downstream/system76-vendor/DxeImageVerificationLib.c",
+        "semantic_case": "authentic-downstream-ast-pre-equivalent",
+        "expected_verdict": "VULNERABLE",
+        "matches_expectation": true,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "linuxboot-uefipayload",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "b5e57f213548cc93",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "aace07d66a2e18a2",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/linuxboot/edk2",
+        "ref": "e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": "downstream/linuxboot-uefipayload/DxeImageVerificationLib.c",
+        "semantic_case": "authentic-downstream-ast-pre-equivalent",
+        "expected_verdict": "VULNERABLE",
+        "matches_expectation": true,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "macchiatobin-armada",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "0ccd0cfca7765e4c",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "aace07d66a2e18a2",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/andreiw/MacchiatoBin-edk2",
+        "ref": "c3e27eea55225962ef886cf0918f7ea813af2a2c",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": "downstream/macchiatobin-armada/DxeImageVerificationLib.c",
+        "semantic_case": "authentic-downstream-ast-pre-equivalent",
+        "expected_verdict": "VULNERABLE",
+        "matches_expectation": true,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "audk-master-divergent",
+        "verdict": "UNCERTAIN",
+        "confidence": "low",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "no AST-level match after identifier normalization",
+          "vendor hash=8140df1217f55ee5 pre=aace07d66a2e18a2 post=bde8b7f9f4cf9fb2"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "94a84c4b2343b4ef",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no AST-level match after identifier normalization",
+              "vendor hash=8140df1217f55ee5 pre=aace07d66a2e18a2 post=bde8b7f9f4cf9fb2"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "8140df1217f55ee5",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NO_NORMALIZED_AST_MATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/acidanthera/audk",
+        "ref": "a77501f29dccb99679a92efb39783414ca700fb3",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": "downstream/audk-master-divergent/DxeImageVerificationLib.c",
+        "semantic_case": "authentic-downstream-divergent-patched",
+        "expected_verdict": "UNCERTAIN",
+        "matches_expectation": true,
+        "recommended_human_action": "Manual review required; consider semantic escalation if this blocks a real downstream decision.",
+        "limitations": [
+          "UNCERTAIN means the analyzers could not classify confidently; it does not mean the target is safe."
+        ]
+      },
+      {
+        "id": "mu-basecore-release-202511",
+        "verdict": "UNCERTAIN",
+        "confidence": "low",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "no AST-level match after identifier normalization",
+          "vendor hash=cbf73d7b694e5612 pre=aace07d66a2e18a2 post=bde8b7f9f4cf9fb2"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "afd0ee2153b6e40a",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no AST-level match after identifier normalization",
+              "vendor hash=cbf73d7b694e5612 pre=aace07d66a2e18a2 post=bde8b7f9f4cf9fb2"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "cbf73d7b694e5612",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NO_NORMALIZED_AST_MATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/microsoft/mu_basecore",
+        "ref": "5315549216a14e8b0f433af7012a99d6476afc31",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": "downstream/mu-basecore-release-202511/DxeImageVerificationLib.c",
+        "semantic_case": "authentic-downstream-divergent-patched",
+        "expected_verdict": "UNCERTAIN",
+        "matches_expectation": true,
+        "recommended_human_action": "Manual review required; consider semantic escalation if this blocks a real downstream decision.",
+        "limitations": [
+          "UNCERTAIN means the analyzers could not classify confidently; it does not mean the target is safe."
+        ]
+      },
+      {
+        "id": "audk-stable-202502",
+        "verdict": "UNCERTAIN",
+        "confidence": "low",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "no AST-level match after identifier normalization",
+          "vendor hash=ce4df4cabf7a5509 pre=aace07d66a2e18a2 post=bde8b7f9f4cf9fb2"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "9ca37f92d9d5fa90",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no AST-level match after identifier normalization",
+              "vendor hash=ce4df4cabf7a5509 pre=aace07d66a2e18a2 post=bde8b7f9f4cf9fb2"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "ce4df4cabf7a5509",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NO_NORMALIZED_AST_MATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/acidanthera/audk",
+        "ref": "f57172652dc48efac882d0cde416676e4fe4f05a",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": "downstream/audk-stable-202502/DxeImageVerificationLib.c",
+        "semantic_case": "authentic-downstream-divergent-pre-patch",
+        "expected_verdict": "UNCERTAIN",
+        "matches_expectation": true,
+        "recommended_human_action": "Manual review required; consider semantic escalation if this blocks a real downstream decision.",
+        "limitations": [
+          "UNCERTAIN means the analyzers could not classify confidently; it does not mean the target is safe."
+        ]
+      }
+    ],
+    "summary": {
+      "VULNERABLE": 6,
+      "ALREADY_PATCHED": 0,
+      "NOT_APPLICABLE": 0,
+      "UNCERTAIN": 3
+    },
+    "limitations": [
+      "Tool confidence describes matcher evidence on the prepared file only; it is not confidence in exploitability, severity, patch correctness, repository-wide applicability, or release obligation.",
+      "Prepared-input analysis only; upstream inputs are extracted shims, not buildable EDK2 files. Target discovery/setup is measured separately."
+    ]
+  }
+]

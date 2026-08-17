@@ -1,0 +1,12 @@
+
+=== Patch propagation report: CVE-2024-38797-stage2-external-forks (HashPeImageByType) ===
+  upstream pre : upstream/pre/HashPeImageByType.c
+  upstream post: upstream/post/HashPeImageByType.c
+
+  target                  semantic case           verdict           expected          ok?   analyzer      conf  
+  ----------------------  ----------------------  ----------------  ----------------  ----  ------------  ------
+  coreboot-head           external-tree-function-absent  NOT_APPLICABLE    NOT_APPLICABLE    ✓     text+tree-sitter  high  
+  edk2-platforms-head     external-tree-function-absent  NOT_APPLICABLE    NOT_APPLICABLE    ✓     text+tree-sitter  high  
+
+  Summary: 2 NOT_APPLICABLE
+  ALL EXPECTATIONS MET

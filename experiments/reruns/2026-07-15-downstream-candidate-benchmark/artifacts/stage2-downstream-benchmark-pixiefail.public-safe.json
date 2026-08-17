@@ -1,0 +1,599 @@
+[
+  {
+    "schema_version": "0.2",
+    "run_id": "deterministic-stage2-downstream-benchmark-pixiefail",
+    "generated_at": "1970-01-01T00:00:00Z",
+    "mode": "advisory",
+    "patch": {
+      "id": "CVE-2023-45234-stage2-downstream-benchmark",
+      "function": "PxeBcHandleDhcp6Offer",
+      "title": "Stage 2 authentic downstream benchmark: PxeBcHandleDhcp6Offer",
+      "file": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+      "advisory_ids": [
+        "CVE-2023-45234"
+      ],
+      "upstream_pre_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^",
+      "upstream_post_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+      "upstream_pr": "https://github.com/tianocore/edk2/pull/5352"
+    },
+    "inputs": {
+      "manifest_path": null,
+      "upstream_pre": null,
+      "upstream_post": null
+    },
+    "targets": [
+      {
+        "id": "worproject-sdmmc-dev",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "645e91f8f4335971",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "082075858573722c",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/worproject/edk2",
+        "ref": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "timberland-sig-1.0-final",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "645e91f8f4335971",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "082075858573722c",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/timberland-sig/edk2",
+        "ref": "a39eaf80e9b2234e385277ae893ac4f7322c0619",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "audk-stable-202311",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "645e91f8f4335971",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "082075858573722c",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/acidanthera/audk",
+        "ref": "650eb934f1999218202f5ac20f64f2b1d2b85781",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "mu-basecore-202302-pre",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "645e91f8f4335971",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "082075858573722c",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/microsoft/mu_basecore",
+        "ref": "69ca9315e61353e0fb8a572aa9ff07c717540eac",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "system76-vendor",
+        "verdict": "UNCERTAIN",
+        "confidence": "low",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "no AST-level match after identifier normalization",
+          "vendor hash=c1696ed8cdba82ed pre=082075858573722c post=f2ce258a92b9f7d4"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "7807a569926d766a",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no AST-level match after identifier normalization",
+              "vendor hash=c1696ed8cdba82ed pre=082075858573722c post=f2ce258a92b9f7d4"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "c1696ed8cdba82ed",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NO_NORMALIZED_AST_MATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/system76/edk2",
+        "ref": "d542d4d0b13566f768af450fe2c66f6d812c67fa",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Manual review required; consider semantic escalation if this blocks a real downstream decision.",
+        "limitations": [
+          "UNCERTAIN means the analyzers could not classify confidently; it does not mean the target is safe."
+        ]
+      },
+      {
+        "id": "linuxboot-uefipayload",
+        "verdict": "UNCERTAIN",
+        "confidence": "low",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "no AST-level match after identifier normalization",
+          "vendor hash=c1696ed8cdba82ed pre=082075858573722c post=f2ce258a92b9f7d4"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "7807a569926d766a",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no AST-level match after identifier normalization",
+              "vendor hash=c1696ed8cdba82ed pre=082075858573722c post=f2ce258a92b9f7d4"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "c1696ed8cdba82ed",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NO_NORMALIZED_AST_MATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/linuxboot/edk2",
+        "ref": "e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Manual review required; consider semantic escalation if this blocks a real downstream decision.",
+        "limitations": [
+          "UNCERTAIN means the analyzers could not classify confidently; it does not mean the target is safe."
+        ]
+      },
+      {
+        "id": "macchiatobin-armada",
+        "verdict": "UNCERTAIN",
+        "confidence": "low",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "no AST-level match after identifier normalization",
+          "vendor hash=c1696ed8cdba82ed pre=082075858573722c post=f2ce258a92b9f7d4"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "57906dc66e2a455a",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no AST-level match after identifier normalization",
+              "vendor hash=c1696ed8cdba82ed pre=082075858573722c post=f2ce258a92b9f7d4"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "c1696ed8cdba82ed",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NO_NORMALIZED_AST_MATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/andreiw/MacchiatoBin-edk2",
+        "ref": "c3e27eea55225962ef886cf0918f7ea813af2a2c",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Manual review required; consider semantic escalation if this blocks a real downstream decision.",
+        "limitations": [
+          "UNCERTAIN means the analyzers could not classify confidently; it does not mean the target is safe."
+        ]
+      },
+      {
+        "id": "audk-master-divergent",
+        "verdict": "ALREADY_PATCHED",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream post-patch"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "957d288381567134",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "ALREADY_PATCHED",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream post-patch"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "f2ce258a92b9f7d4",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_POST_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/acidanthera/audk",
+        "ref": "a77501f29dccb99679a92efb39783414ca700fb3",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Verify branch/release/advisory metadata includes this target if needed.",
+        "limitations": []
+      },
+      {
+        "id": "mu-basecore-202302-fix",
+        "verdict": "ALREADY_PATCHED",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream post-patch"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "94efebf735c90af1",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "ALREADY_PATCHED",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream post-patch"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "f2ce258a92b9f7d4",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_POST_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/microsoft/mu_basecore",
+        "ref": "f44f0fef6e79c7cf4aa88df38ff03216b80b47fd",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Verify branch/release/advisory metadata includes this target if needed.",
+        "limitations": []
+      },
+      {
+        "id": "mu-basecore-202302-head",
+        "verdict": "ALREADY_PATCHED",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream post-patch"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "957d288381567134",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "ALREADY_PATCHED",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream post-patch"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "f2ce258a92b9f7d4",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_POST_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/microsoft/mu_basecore",
+        "ref": "c1d27ab80d0e493f735c527edf559b9662c9a14c",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Verify branch/release/advisory metadata includes this target if needed.",
+        "limitations": []
+      },
+      {
+        "id": "mu-basecore-release-202511",
+        "verdict": "ALREADY_PATCHED",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream post-patch"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "01c738856f7e34c9",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "ALREADY_PATCHED",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream post-patch"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "f2ce258a92b9f7d4",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_POST_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/microsoft/mu_basecore",
+        "ref": "5315549216a14e8b0f433af7012a99d6476afc31",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Verify branch/release/advisory metadata includes this target if needed.",
+        "limitations": []
+      }
+    ],
+    "summary": {
+      "VULNERABLE": 4,
+      "ALREADY_PATCHED": 4,
+      "NOT_APPLICABLE": 0,
+      "UNCERTAIN": 3
+    },
+    "limitations": [
+      "Tool confidence describes matcher evidence on the prepared file only; it is not confidence in exploitability, severity, patch correctness, repository-wide applicability, or release obligation.",
+      "Prepared-input analysis only; upstream inputs are extracted shims, not buildable EDK2 files. Target discovery/setup is measured separately."
+    ]
+  }
+]

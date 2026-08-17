@@ -1,0 +1,4 @@
+id: function-absent
+semantic_case: function-absent
+expected_verdict: NOT_APPLICABLE
+source: synthesized: vendor lacks the affected function entirely

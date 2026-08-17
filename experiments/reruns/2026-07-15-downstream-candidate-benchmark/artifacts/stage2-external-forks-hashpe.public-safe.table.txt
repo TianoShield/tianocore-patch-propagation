@@ -1,0 +1,11 @@
+
+=== Patch propagation report: CVE-2024-38797-stage2-external-forks (HashPeImageByType) ===
+  upstream pre : 5f08635ee7c176f78f788aa6528b43f18536a80b^
+  upstream post: 5f08635ee7c176f78f788aa6528b43f18536a80b
+
+  target                              source path                                                            verdict           analyzer      conf  
+  ----------------------------------  ---------------------------------------------------------------------  ----------------  ------------  ------
+  coreboot/coreboot@515ca3fe62        SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c  NOT_APPLICABLE    text+tree-sitter  high  
+  tianocore/edk2-platforms@b9567939d  SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c  NOT_APPLICABLE    text+tree-sitter  high  
+
+  Summary: 2 NOT_APPLICABLE

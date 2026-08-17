@@ -1,0 +1,32 @@
+schema_version: 0.2
+patch:
+  id: CVE-2024-38797-stage2-mu-tiano-plus
+  title: "Stage 2 real downstream candidate: mu_tiano_plus HashPeImageByType"
+  advisory_ids:
+    - CVE-2024-38797
+  upstream_pre_commit: "5f08635ee7c176f78f788aa6528b43f18536a80b^"
+  upstream_post_commit: "5f08635ee7c176f78f788aa6528b43f18536a80b"
+  downstream_repo: "https://github.com/microsoft/mu_tiano_plus"
+  file: "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c"
+  function: "HashPeImageByType"
+upstream:
+  pre: upstream/pre/HashPeImageByType.c
+  post: upstream/post/HashPeImageByType.c
+vendors:
+  - id: mu-tiano-plus-parent
+    path: downstream/mu-tiano-plus-parent
+    repo: "https://github.com/microsoft/mu_tiano_plus"
+    ref: "5c75dee26130ae6f425eaa85945bdc1269d34a5b^"
+    source_path: "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c"
+    semantic_case: real-downstream-parent-ref
+    expected_verdict: ALREADY_PATCHED
+  - id: mu-tiano-plus-post
+    path: downstream/mu-tiano-plus-post
+    repo: "https://github.com/microsoft/mu_tiano_plus"
+    ref: "5c75dee26130ae6f425eaa85945bdc1269d34a5b"
+    source_path: "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c"
+    semantic_case: real-downstream-cherry-pick
+    # Intended conservative boundary case: later control-flow changes do not match
+    # either upstream pre or post strongly enough, so UNCERTAIN is correct.
+    # This is a regression fixture for not-overclassifying, not a failing case.
+    expected_verdict: UNCERTAIN

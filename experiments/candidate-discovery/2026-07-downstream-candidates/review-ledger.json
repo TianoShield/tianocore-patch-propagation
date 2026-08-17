@@ -1,0 +1,852 @@
+{
+  "adjudication": {
+    "adjudicator_id": "claude",
+    "disagreements": 0,
+    "note": "All recorded reviews agree; adjudication concurred with the primary labels. The adjudicator is model-independent from the implementer but is not a third human reviewer.",
+    "timestamps_utc": [
+      "2026-07-15T04:05:18Z"
+    ]
+  },
+  "coverage": {
+    "independent_second_review_pairs": 11,
+    "independent_second_review_population": "selected nontrivial divergent and temporal-boundary cases; not all 20 target/CVE pairs",
+    "primary_review_pairs": 20
+  },
+  "generated_by": "scripts/build-review-ledger.py",
+  "interpretation": "Mechanical exact/AST relationship assignment (target-lineage.json) shares parsing/normalization code with the production classifier and is self-consistency evidence, not independent validation. Primary manual semantic review covered all 20 pairs but saw the automatic relationship labels (not blinded). Independent second review covered the 11 selected pairs listed here. Final adjudication concurred with all recorded labels.",
+  "review_sessions": [
+    {
+      "artifact": "TARGET_LINEAGE_REVIEW.md",
+      "completion_status": "completed",
+      "identity": "OpenAI Codex CLI (gpt-5.6-sol, medium reasoning), reviewer_id codex-primary",
+      "recorded_timestamp_utc": "2026-07-15T03:55:02Z",
+      "scope": "primary manual semantic review of all 20 target/CVE pairs",
+      "session_id": "codex-primary-target-review"
+    },
+    {
+      "artifact": "INDEPENDENT_REVIEW.md",
+      "completion_status": "completed",
+      "identity": "OpenAI Codex CLI reviewer session, reviewer_id codex-independent",
+      "recorded_timestamp_utc": "2026-07-15T04:00:44Z",
+      "scope": "independent second review of 11 selected nontrivial divergent and temporal-boundary target/CVE pairs",
+      "session_id": "codex-independent-target-review"
+    },
+    {
+      "artifact": null,
+      "completion_status": "abandoned (hung under the read-only sandbox); produced no artifact",
+      "identity": "OpenAI Codex CLI read-only reviewer session",
+      "recorded_timestamp_utc": null,
+      "scope": "final sign-off spec/evidence, code/test, and public-safety review dimensions",
+      "session_id": "codex-signoff-review"
+    },
+    {
+      "artifact": "candidates.yaml ground_truth blocks; REVIEW_SIGNOFF.md",
+      "completion_status": "completed",
+      "identity": "Claude (model-independent from the Codex implementer)",
+      "recorded_timestamp_utc": "2026-07-15T04:05:18Z",
+      "scope": "adjudication of recorded target labels and performance of the three sign-off review dimensions",
+      "session_id": "claude-adjudication"
+    }
+  ],
+  "reviews": [
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "audk-master-divergent",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/audk-master-divergent/PxeBcDhcp6.c:1367: rejects zero length; line 1374 rejects non-IPv6-sized multiples; lines 1389 and 1398 allocate/copy one address"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "audk-master-divergent",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "audk-master-divergent",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/audk-master-divergent/PxeBcDhcp6.c:1374:  if (DnsServerLen % sizeof (EFI_IPv6_ADDRESS) != 0) {",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/audk-master-divergent/PxeBcDhcp6.c:1437:    Status = PxeBcCacheDnsServerAddresses (Private, Cache6);"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "audk-master-divergent",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "audk-stable-202311",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/audk-stable-202311/PxeBcDhcp6.c:1348:    Private->DnsServer = AllocateZeroPool (NTOHS (Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->OpLen));",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/audk-stable-202311/PxeBcDhcp6.c:1353:    CopyMem (Private->DnsServer, Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->Data, sizeof (EFI_IPv6_ADDRESS));"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "audk-stable-202311",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "linuxboot-uefipayload",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/linuxboot-uefipayload/PxeBcDhcp6.c:1345: allocates the untrusted option length; line 1349 then copies one EFI_IPv6_ADDRESS"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "linuxboot-uefipayload",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "linuxboot-uefipayload",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/linuxboot-uefipayload/PxeBcDhcp6.c:1345:    Private->DnsServer = AllocateZeroPool (NTOHS (Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->OpLen));",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/linuxboot-uefipayload/PxeBcDhcp6.c:1349:    CopyMem (Private->DnsServer, Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->Data, sizeof (EFI_IPv6_ADDRESS));"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "linuxboot-uefipayload",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "macchiatobin-armada",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/macchiatobin-armada/PxeBcDhcp6.c:1374: allocates the untrusted option length; line 1378 then copies one EFI_IPv6_ADDRESS"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "macchiatobin-armada",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "macchiatobin-armada",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/macchiatobin-armada/PxeBcDhcp6.c:1374:    Private->DnsServer = AllocateZeroPool (NTOHS (Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->OpLen));",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/macchiatobin-armada/PxeBcDhcp6.c:1378:    CopyMem (Private->DnsServer, Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->Data, sizeof (EFI_IPv6_ADDRESS));"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "macchiatobin-armada",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202302",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-202302-fix/PxeBcDhcp6.c:1367: rejects zero length; line 1374 rejects non-IPv6-sized multiples; lines 1389 and 1398 allocate/copy one address"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-202302-fix",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202302",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-202302-fix/PxeBcDhcp6.c:1374:  if (DnsServerLen % sizeof (EFI_IPv6_ADDRESS) != 0) {",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-202302-fix/PxeBcDhcp6.c:1437:    Status = PxeBcCacheDnsServerAddresses (Private, Cache6);"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-202302-fix",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202302",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-202302-head/PxeBcDhcp6.c:1367: rejects zero length; line 1374 rejects non-IPv6-sized multiples; lines 1389 and 1398 allocate/copy one address"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-202302-head",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202302",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-202302-head/PxeBcDhcp6.c:1374:  if (DnsServerLen % sizeof (EFI_IPv6_ADDRESS) != 0) {",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-202302-head/PxeBcDhcp6.c:1437:    Status = PxeBcCacheDnsServerAddresses (Private, Cache6);"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-202302-head",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202302",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-202302-pre/PxeBcDhcp6.c:1348: allocates the untrusted option length; line 1353 then copies one EFI_IPv6_ADDRESS"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-202302-pre",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202302",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-202302-pre/PxeBcDhcp6.c:1348:    Private->DnsServer = AllocateZeroPool (NTOHS (Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->OpLen));",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-202302-pre/PxeBcDhcp6.c:1353:    CopyMem (Private->DnsServer, Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->Data, sizeof (EFI_IPv6_ADDRESS));"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-202302-pre",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202511",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-release-202511/PxeBcDhcp6.c:1367: rejects zero length; line 1374 rejects non-IPv6-sized multiples; lines 1389 and 1398 allocate/copy one address"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-release-202511",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202511",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-release-202511/PxeBcDhcp6.c:1374:  if (DnsServerLen % sizeof (EFI_IPv6_ADDRESS) != 0) {",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/mu-basecore-release-202511/PxeBcDhcp6.c:1437:    Status = PxeBcCacheDnsServerAddresses (Private, Cache6);"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-release-202511",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "system76-vendor",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/system76-vendor/PxeBcDhcp6.c:1345: allocates the untrusted option length; line 1349 then copies one EFI_IPv6_ADDRESS"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "system76-vendor",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "system76-vendor",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/system76-vendor/PxeBcDhcp6.c:1345:    Private->DnsServer = AllocateZeroPool (NTOHS (Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->OpLen));",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/system76-vendor/PxeBcDhcp6.c:1349:    CopyMem (Private->DnsServer, Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->Data, sizeof (EFI_IPv6_ADDRESS));"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "system76-vendor",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "timberland-sig-1.0-final",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/timberland-sig-1.0-final/PxeBcDhcp6.c:1348:    Private->DnsServer = AllocateZeroPool (NTOHS (Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->OpLen));",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/timberland-sig-1.0-final/PxeBcDhcp6.c:1353:    CopyMem (Private->DnsServer, Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->Data, sizeof (EFI_IPv6_ADDRESS));"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "timberland-sig-1.0-final",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "worproject-sdmmc-dev",
+      "confidence": "high",
+      "cve": "CVE-2023-45234",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/worproject-sdmmc-dev/PxeBcDhcp6.c:1348:    Private->DnsServer = AllocateZeroPool (NTOHS (Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->OpLen));",
+        "mock-supply-chain/stage2-downstream-benchmark/pixiefail/downstream/worproject-sdmmc-dev/PxeBcDhcp6.c:1353:    CopyMem (Private->DnsServer, Cache6->OptList[PXEBC_DHCP6_IDX_DNS_SERVER]->Data, sizeof (EFI_IPv6_ADDRESS));"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "worproject-sdmmc-dev",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "audk-master-divergent",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/audk-master-divergent/DxeImageVerificationLib.c:327: gates the AuthData + 1 dereference on AuthDataSize > 1"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "audk-master-divergent",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "audk-master-divergent",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/audk-master-divergent/DxeImageVerificationLib.c:327:  if ((AuthDataSize > 1) && ((*(AuthData + 1) & TWO_BYTE_ENCODE) != TWO_BYTE_ENCODE)) {"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "audk-master-divergent",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "audk-stable-202502",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/audk-stable-202502/DxeImageVerificationLib.c:326: dereferences AuthData + 1 without first proving AuthDataSize > 1"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "audk-stable-202502",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "audk-stable-202502",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/audk-stable-202502/DxeImageVerificationLib.c:326:  if ((*(AuthData + 1) & TWO_BYTE_ENCODE) != TWO_BYTE_ENCODE) {"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "audk-stable-202502",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "dasharo-main",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/dasharo-main/DxeImageVerificationLib.c:645:    if ((*(AuthData + 1) & TWO_BYTE_ENCODE) != TWO_BYTE_ENCODE) {"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "dasharo-main",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "linuxboot-uefipayload",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/linuxboot-uefipayload/DxeImageVerificationLib.c:640:    if ((*(AuthData + 1) & TWO_BYTE_ENCODE) != TWO_BYTE_ENCODE) {"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "linuxboot-uefipayload",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "macchiatobin-armada",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/macchiatobin-armada/DxeImageVerificationLib.c:655:    if ((*(AuthData + 1) & TWO_BYTE_ENCODE) != TWO_BYTE_ENCODE) {"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "macchiatobin-armada",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202511",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/mu-basecore-release-202511/DxeImageVerificationLib.c:645: gates the AuthData + 1 dereference on AuthDataSize > 1"
+      ],
+      "information_not_visible": [],
+      "information_visible": [
+        "prepared-target-sources"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "independent-second",
+      "review_timestamp_utc": "2026-07-15T04:00:44Z",
+      "reviewer_id": "codex-independent",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-release-202511",
+      "visibility_evidence": "Only the prepared-source citations in the review rows are contemporaneously evidenced; the full visibility boundary of this session was not documented, so no hidden-information claim is made.",
+      "visibility_status": "unknown"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "mu-basecore-release-202511",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/mu-basecore-release-202511/DxeImageVerificationLib.c:645:  if ((AuthDataSize > 1) && ((*(AuthData + 1) & TWO_BYTE_ENCODE) != TWO_BYTE_ENCODE)) {"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "patched-equivalent",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "mu-basecore-release-202511",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "system76-vendor",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/system76-vendor/DxeImageVerificationLib.c:640:    if ((*(AuthData + 1) & TWO_BYTE_ENCODE) != TWO_BYTE_ENCODE) {"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "system76-vendor",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "timberland-sig-1.0-final",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/timberland-sig-1.0-final/DxeImageVerificationLib.c:645:    if ((*(AuthData + 1) & TWO_BYTE_ENCODE) != TWO_BYTE_ENCODE) {"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "timberland-sig-1.0-final",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    },
+    {
+      "adjudication_status": "concurred",
+      "blinded": false,
+      "candidate_id": "worproject-sdmmc-dev",
+      "confidence": "high",
+      "cve": "CVE-2024-38797",
+      "evidence_lines": [
+        "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/worproject-sdmmc-dev/DxeImageVerificationLib.c:645:    if ((*(AuthData + 1) & TWO_BYTE_ENCODE) != TWO_BYTE_ENCODE) {"
+      ],
+      "information_not_visible": [
+        "classifier-verdicts"
+      ],
+      "information_visible": [
+        "prepared-target-sources",
+        "upstream-pre-post-sources",
+        "automatic-relationship-labels",
+        "normalized-text-and-ast-relationship"
+      ],
+      "manual_patch_state": "pre-patch",
+      "review_role": "primary-manual-semantic",
+      "review_timestamp_utc": "2026-07-15T03:55:02Z",
+      "reviewer_id": "codex-primary",
+      "rubric_version": "security-markers-v1",
+      "target_id": "worproject-sdmmc-dev",
+      "visibility_evidence": "TARGET_LINEAGE_REVIEW.md states the records were reviewed without consulting an engine or classifier verdict, and each section records the visible auto_relationship label.",
+      "visibility_status": "documented"
+    }
+  ],
+  "rubric": {
+    "definition": "Labels are assigned from the security markers defined by the upstream pre-to-post C-source changes: PixieFail (CVE-2023-45234) uses the raw AllocateZeroPool(NTOHS(OpLen)) + fixed-size CopyMem construct versus length-validated caching; HashPe (CVE-2024-38797) uses the presence or absence of the AuthDataSize > 1 guard dominating the *(AuthData + 1) read. Labels address only visible function/helper text and AST-relevant semantics; they claim no exploitability, reachability, or build inclusion.",
+    "version": "security-markers-v1"
+  },
+  "schema_version": "0.1",
+  "session_provenance_note": "The 11 independent-second review records are retained because the completed codex-independent target-review session produced its artifact (INDEPENDENT_REVIEW.md, 2026-07-15T04:00:44Z). The separately recorded abandoned Codex read-only session was scoped to the final sign-off review dimensions and produced no artifact; those dimensions were performed by the Claude adjudicator instead. Whether the abandoned session shared runtime state with the completed review session was not contemporaneously documented and is not claimed."
+}

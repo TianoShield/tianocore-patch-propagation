@@ -1,0 +1,29 @@
+{
+  "candidate_id": "worproject-sdmmc-dev",
+  "cve": "CVE-2024-38797",
+  "discovery_status": "TARGET_FOUND_EXACT_PATH",
+  "extraction_method": "git show <commit>:<path>",
+  "function": "HashPeImageByType",
+  "function_present_in_target": true,
+  "generated_at": "2026-07-14T23:38:53Z",
+  "input_kind": "authentic",
+  "manifest": "manifest.yaml",
+  "prepared_path": "mock-supply-chain/stage2-downstream-benchmark/hashpe/downstream/worproject-sdmmc-dev/DxeImageVerificationLib.c",
+  "repository": {
+    "url": "https://github.com/worproject/edk2"
+  },
+  "requested_ref": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+  "resolved_ref": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+  "schema_version": "1.0",
+  "search_attempts": [
+    {
+      "matches": [
+        "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c"
+      ],
+      "query": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+      "strategy": "exact_path"
+    }
+  ],
+  "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+  "source_sha256": "ca8b208ecd27b3018565700338416d46ac0f1522adc42b4bb11b452d95f90ecc"
+}

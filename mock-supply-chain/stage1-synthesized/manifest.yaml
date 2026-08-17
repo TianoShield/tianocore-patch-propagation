@@ -1,0 +1,23 @@
+schema_version: 0.1
+patch:
+  id: CVE-2024-38797
+  function: HashPeImageByType
+  upstream_pre_commit:  "5f08635ee7c176f78f788aa6528b43f18536a80b^"
+  upstream_post_commit: "5f08635ee7c176f78f788aa6528b43f18536a80b"
+notes: |
+  Stage 1 reuses the upstream pair from stage1.5-edk2-backport.
+  Vendors here are *synthesized* refactor variants of the vulnerable pre-patch source.
+upstream_ref: ../stage1.5-edk2-backport/upstream
+vendors:
+  - id: verbatim-vulnerable
+    path: downstream/verbatim-vulnerable
+    semantic_case: verbatim
+    expected_verdict: VULNERABLE
+  - id: renamed-vulnerable
+    path: downstream/renamed-vulnerable
+    semantic_case: renamed-locals
+    expected_verdict: VULNERABLE
+  - id: reordered-vulnerable
+    path: downstream/reordered-vulnerable
+    semantic_case: reordered-decls
+    expected_verdict: VULNERABLE

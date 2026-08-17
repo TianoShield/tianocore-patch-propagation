@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-07-15T21:05:18Z",
+  "repo_commit": "81936966b0efbe17042b38bbdaf50bcbaf8a3fb0",
+  "note": "volatile companion artifact to a --deterministic run; excluded from reproducibility comparison",
+  "timings": {
+    "stage1-synthesized": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 4.97,
+        "min_ms": 3.59,
+        "max_ms": 6.32
+      },
+      "cli_wall_clock_s": 0.1
+    },
+    "stage1-pixiefail-synth": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 7.99,
+        "min_ms": 7.13,
+        "max_ms": 10.17
+      },
+      "cli_wall_clock_s": 0.099
+    },
+    "stage1.5-edk2-backport": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 3.49,
+        "min_ms": 2.76,
+        "max_ms": 7.48
+      },
+      "cli_wall_clock_s": 0.127
+    },
+    "stage1.5-pixiefail": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 7.86,
+        "min_ms": 6.16,
+        "max_ms": 28.08
+      },
+      "cli_wall_clock_s": 0.104
+    },
+    "stage2-external-forks-hashpe": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 3.48,
+        "min_ms": 2.6,
+        "max_ms": 5.51
+      },
+      "cli_wall_clock_s": 0.106
+    },
+    "stage2-external-forks-pixiefail": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 6.12,
+        "min_ms": 5.31,
+        "max_ms": 40.85
+      },
+      "cli_wall_clock_s": 0.108
+    },
+    "stage2-real-candidate-pxe": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 25.97,
+        "min_ms": 24.12,
+        "max_ms": 52.54
+      },
+      "cli_wall_clock_s": 0.123
+    },
+    "stage2-real-candidate-hashpe": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 31.22,
+        "min_ms": 19.96,
+        "max_ms": 114.33
+      },
+      "cli_wall_clock_s": 0.163
+    },
+    "stage2-downstream-benchmark-pixiefail": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 155.08,
+        "min_ms": 115.94,
+        "max_ms": 213.99
+      },
+      "cli_wall_clock_s": 0.304
+    },
+    "stage2-downstream-benchmark-hashpe": {
+      "analyzer_timing": {
+        "repeats": 11,
+        "median_ms": 82.31,
+        "min_ms": 73.01,
+        "max_ms": 144.28
+      },
+      "cli_wall_clock_s": 0.236
+    }
+  }
+}

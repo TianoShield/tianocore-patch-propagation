@@ -1,0 +1,35 @@
+{
+  "candidate_id": "mu-basecore-release-202302",
+  "repository": {
+    "url": "https://github.com/microsoft/mu_basecore"
+  },
+  "branch": "release/202302",
+  "cve": "CVE-2023-45234",
+  "function": "PxeBcHandleDhcp6Offer",
+  "commits": {
+    "pre": "69ca9315e61353e0fb8a572aa9ff07c717540eac",
+    "fix": "f44f0fef6e79c7cf4aa88df38ff03216b80b47fd",
+    "head": "c1d27ab80d0e493f735c527edf559b9662c9a14c"
+  },
+  "checks": {
+    "fix_first_parent_equals_pre": {
+      "method": "git rev-parse <fix>^",
+      "result": true,
+      "observed": "69ca9315e61353e0fb8a572aa9ff07c717540eac"
+    },
+    "pre_is_ancestor_of_fix": {
+      "method": "git merge-base --is-ancestor <pre> <fix>",
+      "result": true
+    },
+    "fix_is_ancestor_of_head": {
+      "method": "git merge-base --is-ancestor <fix> <head>",
+      "result": true
+    },
+    "pre_is_ancestor_of_head": {
+      "method": "git merge-base --is-ancestor <pre> <head>",
+      "result": true
+    }
+  },
+  "verified_at": "2026-07-14T23:40:08Z",
+  "note": "Ancestry verified in a blobless local clone of microsoft/mu_basecore; all three snapshots extracted as pixiefail targets mu-basecore-202302-pre/-fix/-head."
+}

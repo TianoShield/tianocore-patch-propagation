@@ -1,0 +1,12 @@
+
+=== Patch propagation report: CVE-2023-45234-stage2-kraxel-edk2 (PxeBcHandleDhcp6Offer) ===
+  upstream pre : upstream/pre/PxeBcDhcp6.c
+  upstream post: upstream/post/PxeBcDhcp6.c
+
+  target                  semantic case           verdict           expected          ok?   analyzer      conf  
+  ----------------------  ----------------------  ----------------  ----------------  ----  ------------  ------
+  kraxel-pre              real-downstream-pre-fix-ref  VULNERABLE        VULNERABLE        ✓     tree-sitter   high  
+  kraxel-post             real-downstream-post-fix-ref  ALREADY_PATCHED   ALREADY_PATCHED   ✓     tree-sitter   high  
+
+  Summary: 1 VULNERABLE, 1 ALREADY_PATCHED
+  ALL EXPECTATIONS MET

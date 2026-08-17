@@ -1,0 +1,6 @@
+id: renamed-vulnerable
+semantic_case: renamed-locals
+expected_verdict: VULNERABLE
+source: synthesized from upstream/pre (5f08635^)
+notes: |
+  Stage 1 synthesized vendor. renamed-locals. Still vulnerable: did not receive the AuthDataSize > 1 guard.

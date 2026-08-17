@@ -1,0 +1,1588 @@
+{
+  "mode": "deterministic",
+  "repo_commit": "81936966b0efbe17042b38bbdaf50bcbaf8a3fb0",
+  "manifest_count": 10,
+  "results": [
+    {
+      "manifest": "mock-supply-chain/stage1-synthesized/manifest.yaml",
+      "slug": "stage1-synthesized",
+      "family": "Stage 1 \u2014 synthesized variants",
+      "kind": "controlled/synthetic",
+      "scored": false,
+      "patch_id": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "upstream_pre_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b^",
+      "upstream_post_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b",
+      "targets": [
+        {
+          "id": "verbatim-vulnerable",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "text",
+          "confidence": "high",
+          "repo": null,
+          "ref": null,
+          "source_path": null,
+          "semantic_case": "verbatim",
+          "evidence": "text-normalized match to upstream pre-patch"
+        },
+        {
+          "id": "renamed-vulnerable",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": null,
+          "ref": null,
+          "source_path": null,
+          "semantic_case": "renamed-locals",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "reordered-vulnerable",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "text",
+          "confidence": "high",
+          "repo": null,
+          "ref": null,
+          "source_path": null,
+          "semantic_case": "reordered-decls",
+          "evidence": "text-normalized match to upstream pre-patch"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 3,
+        "ALREADY_PATCHED": 0,
+        "NOT_APPLICABLE": 0,
+        "UNCERTAIN": 0
+      },
+      "declared_expectations": 3,
+      "expectations_met": 3,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    },
+    {
+      "manifest": "mock-supply-chain/stage1-pixiefail-synth/manifest.yaml",
+      "slug": "stage1-pixiefail-synth",
+      "family": "Stage 1 \u2014 synthesized variants (PixieFail)",
+      "kind": "controlled/synthetic",
+      "scored": false,
+      "patch_id": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "upstream_pre_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^",
+      "upstream_post_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+      "targets": [
+        {
+          "id": "renamed-vulnerable",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": null,
+          "ref": null,
+          "source_path": null,
+          "semantic_case": "renamed-locals",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "extra-statement",
+          "verdict": "UNCERTAIN",
+          "expected_verdict": "UNCERTAIN",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "low",
+          "repo": null,
+          "ref": null,
+          "source_path": null,
+          "semantic_case": "extra-noop-statement",
+          "evidence": "no AST-level match after identifier normalization"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 1,
+        "ALREADY_PATCHED": 0,
+        "NOT_APPLICABLE": 0,
+        "UNCERTAIN": 1
+      },
+      "declared_expectations": 2,
+      "expectations_met": 2,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    },
+    {
+      "manifest": "mock-supply-chain/stage1.5-edk2-backport/manifest.yaml",
+      "slug": "stage1.5-edk2-backport",
+      "family": "Stage 1.5 \u2014 real EDK2 backport (HashPe)",
+      "kind": "real backport fixture",
+      "scored": false,
+      "patch_id": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "upstream_pre_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b^",
+      "upstream_post_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b",
+      "targets": [
+        {
+          "id": "backport-twin",
+          "verdict": "ALREADY_PATCHED",
+          "expected_verdict": "ALREADY_PATCHED",
+          "matches_expectation": true,
+          "analyzer": "text",
+          "confidence": "high",
+          "repo": null,
+          "ref": null,
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "verbatim-backport",
+          "evidence": "text-normalized match to upstream post-patch"
+        },
+        {
+          "id": "function-absent",
+          "verdict": "NOT_APPLICABLE",
+          "expected_verdict": "NOT_APPLICABLE",
+          "matches_expectation": true,
+          "analyzer": "text+tree-sitter",
+          "confidence": "high",
+          "repo": null,
+          "ref": null,
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "function-absent",
+          "evidence": "function `HashPeImageByType` not present in the prepared target file"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 0,
+        "ALREADY_PATCHED": 1,
+        "NOT_APPLICABLE": 1,
+        "UNCERTAIN": 0
+      },
+      "declared_expectations": 2,
+      "expectations_met": 2,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    },
+    {
+      "manifest": "mock-supply-chain/stage1.5-pixiefail/manifest.yaml",
+      "slug": "stage1.5-pixiefail",
+      "family": "Stage 1.5 \u2014 real EDK2 backport (PixieFail)",
+      "kind": "real backport fixture",
+      "scored": false,
+      "patch_id": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "upstream_pre_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^",
+      "upstream_post_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+      "targets": [
+        {
+          "id": "backport-twin",
+          "verdict": "ALREADY_PATCHED",
+          "expected_verdict": "ALREADY_PATCHED",
+          "matches_expectation": true,
+          "analyzer": "text",
+          "confidence": "high",
+          "repo": null,
+          "ref": null,
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "verbatim-backport",
+          "evidence": "text-normalized match to upstream post-patch"
+        },
+        {
+          "id": "function-absent",
+          "verdict": "NOT_APPLICABLE",
+          "expected_verdict": "NOT_APPLICABLE",
+          "matches_expectation": true,
+          "analyzer": "text+tree-sitter",
+          "confidence": "high",
+          "repo": null,
+          "ref": null,
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "function-absent",
+          "evidence": "function `PxeBcHandleDhcp6Offer` not present in the prepared target file"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 0,
+        "ALREADY_PATCHED": 1,
+        "NOT_APPLICABLE": 1,
+        "UNCERTAIN": 0
+      },
+      "declared_expectations": 2,
+      "expectations_met": 2,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    },
+    {
+      "manifest": "mock-supply-chain/stage2-external-forks/manifest-hashpe.yaml",
+      "slug": "stage2-external-forks-hashpe",
+      "family": "Stage 2 \u2014 external-fork discovery-negative (HashPe)",
+      "kind": "discovery-negative (synthetic absence stub)",
+      "scored": false,
+      "patch_id": "CVE-2024-38797-stage2-external-forks",
+      "function": "HashPeImageByType",
+      "upstream_pre_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b^",
+      "upstream_post_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b",
+      "targets": [
+        {
+          "id": "coreboot-head",
+          "verdict": "NOT_APPLICABLE",
+          "expected_verdict": "NOT_APPLICABLE",
+          "matches_expectation": true,
+          "analyzer": "text+tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/coreboot/coreboot",
+          "ref": "515ca3fe62",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "external-tree-function-absent",
+          "evidence": "function `HashPeImageByType` not present in the prepared target file"
+        },
+        {
+          "id": "edk2-platforms-head",
+          "verdict": "NOT_APPLICABLE",
+          "expected_verdict": "NOT_APPLICABLE",
+          "matches_expectation": true,
+          "analyzer": "text+tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/tianocore/edk2-platforms",
+          "ref": "b9567939d",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "external-tree-function-absent",
+          "evidence": "function `HashPeImageByType` not present in the prepared target file"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 0,
+        "ALREADY_PATCHED": 0,
+        "NOT_APPLICABLE": 2,
+        "UNCERTAIN": 0
+      },
+      "declared_expectations": 2,
+      "expectations_met": 2,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    },
+    {
+      "manifest": "mock-supply-chain/stage2-external-forks-pixiefail/manifest-pixiefail.yaml",
+      "slug": "stage2-external-forks-pixiefail",
+      "family": "Stage 2 \u2014 external-fork discovery-negative (PixieFail)",
+      "kind": "discovery-negative (synthetic absence stub)",
+      "scored": false,
+      "patch_id": "CVE-2023-45234-stage2-external-forks",
+      "function": "PxeBcHandleDhcp6Offer",
+      "upstream_pre_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^",
+      "upstream_post_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+      "targets": [
+        {
+          "id": "coreboot-head",
+          "verdict": "NOT_APPLICABLE",
+          "expected_verdict": "NOT_APPLICABLE",
+          "matches_expectation": true,
+          "analyzer": "text+tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/coreboot/coreboot",
+          "ref": "515ca3fe62",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "external-tree-function-absent",
+          "evidence": "function `PxeBcHandleDhcp6Offer` not present in the prepared target file"
+        },
+        {
+          "id": "edk2-platforms-head",
+          "verdict": "NOT_APPLICABLE",
+          "expected_verdict": "NOT_APPLICABLE",
+          "matches_expectation": true,
+          "analyzer": "text+tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/tianocore/edk2-platforms",
+          "ref": "b9567939d",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "external-tree-function-absent",
+          "evidence": "function `PxeBcHandleDhcp6Offer` not present in the prepared target file"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 0,
+        "ALREADY_PATCHED": 0,
+        "NOT_APPLICABLE": 2,
+        "UNCERTAIN": 0
+      },
+      "declared_expectations": 2,
+      "expectations_met": 2,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    },
+    {
+      "manifest": "mock-supply-chain/stage2-real-candidates/pxe/manifest.yaml",
+      "slug": "stage2-real-candidate-pxe",
+      "family": "Stage 2 \u2014 real candidate (kraxel/edk2 PXE)",
+      "kind": "real downstream candidate",
+      "scored": false,
+      "patch_id": "CVE-2023-45234-stage2-kraxel-edk2",
+      "function": "PxeBcHandleDhcp6Offer",
+      "upstream_pre_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^",
+      "upstream_post_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+      "targets": [
+        {
+          "id": "kraxel-pre",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/kraxel/edk2",
+          "ref": "7c0ad2c33810ead45b7919f8f8d0e282dae52e71",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "real-downstream-pre-fix-ref",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "kraxel-post",
+          "verdict": "ALREADY_PATCHED",
+          "expected_verdict": "ALREADY_PATCHED",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/kraxel/edk2",
+          "ref": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "real-downstream-post-fix-ref",
+          "evidence": "AST-normalized match to upstream post-patch"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 1,
+        "ALREADY_PATCHED": 1,
+        "NOT_APPLICABLE": 0,
+        "UNCERTAIN": 0
+      },
+      "declared_expectations": 2,
+      "expectations_met": 2,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    },
+    {
+      "manifest": "mock-supply-chain/stage2-real-candidates/hashpe/manifest.yaml",
+      "slug": "stage2-real-candidate-hashpe",
+      "family": "Stage 2 \u2014 real candidate (mu_tiano_plus HashPe)",
+      "kind": "real downstream candidate",
+      "scored": false,
+      "patch_id": "CVE-2024-38797-stage2-mu-tiano-plus",
+      "function": "HashPeImageByType",
+      "upstream_pre_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b^",
+      "upstream_post_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b",
+      "targets": [
+        {
+          "id": "mu-tiano-plus-parent",
+          "verdict": "ALREADY_PATCHED",
+          "expected_verdict": "ALREADY_PATCHED",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/microsoft/mu_tiano_plus",
+          "ref": "5c75dee26130ae6f425eaa85945bdc1269d34a5b^",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "real-downstream-parent-ref",
+          "evidence": "AST-normalized match to upstream post-patch"
+        },
+        {
+          "id": "mu-tiano-plus-post",
+          "verdict": "UNCERTAIN",
+          "expected_verdict": "UNCERTAIN",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "low",
+          "repo": "https://github.com/microsoft/mu_tiano_plus",
+          "ref": "5c75dee26130ae6f425eaa85945bdc1269d34a5b",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "real-downstream-cherry-pick",
+          "evidence": "no AST-level match after identifier normalization"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 0,
+        "ALREADY_PATCHED": 1,
+        "NOT_APPLICABLE": 0,
+        "UNCERTAIN": 1
+      },
+      "declared_expectations": 2,
+      "expectations_met": 2,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    },
+    {
+      "manifest": "mock-supply-chain/stage2-downstream-benchmark/pixiefail/manifest.yaml",
+      "slug": "stage2-downstream-benchmark-pixiefail",
+      "family": "Stage 2 \u2014 authentic downstream benchmark (PixieFail)",
+      "kind": "authentic downstream benchmark",
+      "scored": true,
+      "patch_id": "CVE-2023-45234-stage2-downstream-benchmark",
+      "function": "PxeBcHandleDhcp6Offer",
+      "upstream_pre_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^",
+      "upstream_post_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+      "targets": [
+        {
+          "id": "worproject-sdmmc-dev",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/worproject/edk2",
+          "ref": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-exact-pre",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "timberland-sig-1.0-final",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/timberland-sig/edk2",
+          "ref": "a39eaf80e9b2234e385277ae893ac4f7322c0619",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-exact-pre",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "audk-stable-202311",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/acidanthera/audk",
+          "ref": "650eb934f1999218202f5ac20f64f2b1d2b85781",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-exact-pre",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "mu-basecore-202302-pre",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/microsoft/mu_basecore",
+          "ref": "69ca9315e61353e0fb8a572aa9ff07c717540eac",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-temporal-pre",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "system76-vendor",
+          "verdict": "UNCERTAIN",
+          "expected_verdict": "UNCERTAIN",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "low",
+          "repo": "https://github.com/system76/edk2",
+          "ref": "d542d4d0b13566f768af450fe2c66f6d812c67fa",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-divergent-pre-patch",
+          "evidence": "no AST-level match after identifier normalization"
+        },
+        {
+          "id": "linuxboot-uefipayload",
+          "verdict": "UNCERTAIN",
+          "expected_verdict": "UNCERTAIN",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "low",
+          "repo": "https://github.com/linuxboot/edk2",
+          "ref": "e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-divergent-pre-patch",
+          "evidence": "no AST-level match after identifier normalization"
+        },
+        {
+          "id": "macchiatobin-armada",
+          "verdict": "UNCERTAIN",
+          "expected_verdict": "UNCERTAIN",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "low",
+          "repo": "https://github.com/andreiw/MacchiatoBin-edk2",
+          "ref": "c3e27eea55225962ef886cf0918f7ea813af2a2c",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-divergent-pre-patch",
+          "evidence": "no AST-level match after identifier normalization"
+        },
+        {
+          "id": "audk-master-divergent",
+          "verdict": "ALREADY_PATCHED",
+          "expected_verdict": "ALREADY_PATCHED",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/acidanthera/audk",
+          "ref": "a77501f29dccb99679a92efb39783414ca700fb3",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-exact-post",
+          "evidence": "AST-normalized match to upstream post-patch"
+        },
+        {
+          "id": "mu-basecore-202302-fix",
+          "verdict": "ALREADY_PATCHED",
+          "expected_verdict": "ALREADY_PATCHED",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/microsoft/mu_basecore",
+          "ref": "f44f0fef6e79c7cf4aa88df38ff03216b80b47fd",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-temporal-fix",
+          "evidence": "AST-normalized match to upstream post-patch"
+        },
+        {
+          "id": "mu-basecore-202302-head",
+          "verdict": "ALREADY_PATCHED",
+          "expected_verdict": "ALREADY_PATCHED",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/microsoft/mu_basecore",
+          "ref": "c1d27ab80d0e493f735c527edf559b9662c9a14c",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-temporal-head",
+          "evidence": "AST-normalized match to upstream post-patch"
+        },
+        {
+          "id": "mu-basecore-release-202511",
+          "verdict": "ALREADY_PATCHED",
+          "expected_verdict": "ALREADY_PATCHED",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/microsoft/mu_basecore",
+          "ref": "5315549216a14e8b0f433af7012a99d6476afc31",
+          "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+          "semantic_case": "authentic-downstream-exact-post",
+          "evidence": "AST-normalized match to upstream post-patch"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 4,
+        "ALREADY_PATCHED": 4,
+        "NOT_APPLICABLE": 0,
+        "UNCERTAIN": 3
+      },
+      "declared_expectations": 11,
+      "expectations_met": 11,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    },
+    {
+      "manifest": "mock-supply-chain/stage2-downstream-benchmark/hashpe/manifest.yaml",
+      "slug": "stage2-downstream-benchmark-hashpe",
+      "family": "Stage 2 \u2014 authentic downstream benchmark (HashPe)",
+      "kind": "authentic downstream benchmark",
+      "scored": true,
+      "patch_id": "CVE-2024-38797-stage2-downstream-benchmark",
+      "function": "HashPeImageByType",
+      "upstream_pre_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b^",
+      "upstream_post_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b",
+      "targets": [
+        {
+          "id": "worproject-sdmmc-dev",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/worproject/edk2",
+          "ref": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "authentic-downstream-exact-pre",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "timberland-sig-1.0-final",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/timberland-sig/edk2",
+          "ref": "a39eaf80e9b2234e385277ae893ac4f7322c0619",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "authentic-downstream-exact-pre",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "dasharo-main",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/Dasharo/edk2",
+          "ref": "0655f6f1831d6ef2f26db1c5b6a40e8b06a98496",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "authentic-downstream-exact-pre",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "system76-vendor",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/system76/edk2",
+          "ref": "d542d4d0b13566f768af450fe2c66f6d812c67fa",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "authentic-downstream-ast-pre-equivalent",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "linuxboot-uefipayload",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/linuxboot/edk2",
+          "ref": "e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "authentic-downstream-ast-pre-equivalent",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "macchiatobin-armada",
+          "verdict": "VULNERABLE",
+          "expected_verdict": "VULNERABLE",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "high",
+          "repo": "https://github.com/andreiw/MacchiatoBin-edk2",
+          "ref": "c3e27eea55225962ef886cf0918f7ea813af2a2c",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "authentic-downstream-ast-pre-equivalent",
+          "evidence": "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        },
+        {
+          "id": "audk-master-divergent",
+          "verdict": "UNCERTAIN",
+          "expected_verdict": "UNCERTAIN",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "low",
+          "repo": "https://github.com/acidanthera/audk",
+          "ref": "a77501f29dccb99679a92efb39783414ca700fb3",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "authentic-downstream-divergent-patched",
+          "evidence": "no AST-level match after identifier normalization"
+        },
+        {
+          "id": "mu-basecore-release-202511",
+          "verdict": "UNCERTAIN",
+          "expected_verdict": "UNCERTAIN",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "low",
+          "repo": "https://github.com/microsoft/mu_basecore",
+          "ref": "5315549216a14e8b0f433af7012a99d6476afc31",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "authentic-downstream-divergent-patched",
+          "evidence": "no AST-level match after identifier normalization"
+        },
+        {
+          "id": "audk-stable-202502",
+          "verdict": "UNCERTAIN",
+          "expected_verdict": "UNCERTAIN",
+          "matches_expectation": true,
+          "analyzer": "tree-sitter",
+          "confidence": "low",
+          "repo": "https://github.com/acidanthera/audk",
+          "ref": "f57172652dc48efac882d0cde416676e4fe4f05a",
+          "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+          "semantic_case": "authentic-downstream-divergent-pre-patch",
+          "evidence": "no AST-level match after identifier normalization"
+        }
+      ],
+      "summary": {
+        "VULNERABLE": 6,
+        "ALREADY_PATCHED": 0,
+        "NOT_APPLICABLE": 0,
+        "UNCERTAIN": 3
+      },
+      "declared_expectations": 9,
+      "expectations_met": 9,
+      "expected_exit_code": 0,
+      "analyzer_timing": null,
+      "cli_timing": {
+        "exit_code": 0
+      }
+    }
+  ],
+  "scored_targets": [
+    {
+      "target_id": "worproject-sdmmc-dev",
+      "candidate_id": "worproject-sdmmc-dev",
+      "repo_slug": "worproject/edk2",
+      "ref": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "fork-network:eligible",
+      "repository_kind": "fork-network",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_pre",
+      "normalized_text_hash": "e9ca4ba2b21a0d21",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "live",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "timberland-sig-1.0-final",
+      "candidate_id": "timberland-sig-1.0-final",
+      "repo_slug": "timberland-sig/edk2",
+      "ref": "a39eaf80e9b2234e385277ae893ac4f7322c0619",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "fork-network:eligible",
+      "repository_kind": "fork-network",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_pre",
+      "normalized_text_hash": "e9ca4ba2b21a0d21",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "audk-stable-202311",
+      "candidate_id": "audk-stable-202311",
+      "repo_slug": "acidanthera/audk",
+      "ref": "650eb934f1999218202f5ac20f64f2b1d2b85781",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_pre",
+      "normalized_text_hash": "e9ca4ba2b21a0d21",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "appendix"
+    },
+    {
+      "target_id": "mu-basecore-202302-pre",
+      "candidate_id": "mu-basecore-release-202302",
+      "repo_slug": "microsoft/mu_basecore",
+      "ref": "69ca9315e61353e0fb8a572aa9ff07c717540eac",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_pre",
+      "normalized_text_hash": "e9ca4ba2b21a0d21",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "system76-vendor",
+      "candidate_id": "system76-vendor",
+      "repo_slug": "system76/edk2",
+      "ref": "d542d4d0b13566f768af450fe2c66f6d812c67fa",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "fork-network:eligible",
+      "repository_kind": "fork-network",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "divergent",
+      "normalized_text_hash": "d07297ba0452a8d4",
+      "stratum": "divergent_pre_patch",
+      "manual_patch_state": "pre-patch",
+      "verdict": "UNCERTAIN",
+      "confidence": "low",
+      "outcome": "abstained",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "linuxboot-uefipayload",
+      "candidate_id": "linuxboot-uefipayload",
+      "repo_slug": "linuxboot/edk2",
+      "ref": "e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "fork-network:eligible",
+      "repository_kind": "fork-network",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "divergent",
+      "normalized_text_hash": "d07297ba0452a8d4",
+      "stratum": "divergent_pre_patch",
+      "manual_patch_state": "pre-patch",
+      "verdict": "UNCERTAIN",
+      "confidence": "low",
+      "outcome": "abstained",
+      "operational_class": "standard",
+      "inclusion_tier": "appendix"
+    },
+    {
+      "target_id": "macchiatobin-armada",
+      "candidate_id": "macchiatobin-armada",
+      "repo_slug": "andreiw/MacchiatoBin-edk2",
+      "ref": "c3e27eea55225962ef886cf0918f7ea813af2a2c",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "divergent",
+      "normalized_text_hash": "d07297ba0452a8d4",
+      "stratum": "divergent_pre_patch",
+      "manual_patch_state": "pre-patch",
+      "verdict": "UNCERTAIN",
+      "confidence": "low",
+      "outcome": "abstained",
+      "operational_class": "standard",
+      "inclusion_tier": "appendix"
+    },
+    {
+      "target_id": "audk-master-divergent",
+      "candidate_id": "audk-master-divergent",
+      "repo_slug": "acidanthera/audk",
+      "ref": "a77501f29dccb99679a92efb39783414ca700fb3",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_post",
+      "normalized_text_hash": "4a2a53112c8eb6d2",
+      "stratum": "exact_or_ast_post",
+      "manual_patch_state": "patched-equivalent",
+      "verdict": "ALREADY_PATCHED",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "mu-basecore-202302-fix",
+      "candidate_id": "mu-basecore-release-202302",
+      "repo_slug": "microsoft/mu_basecore",
+      "ref": "f44f0fef6e79c7cf4aa88df38ff03216b80b47fd",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_post",
+      "normalized_text_hash": "4a2a53112c8eb6d2",
+      "stratum": "exact_or_ast_post",
+      "manual_patch_state": "patched-equivalent",
+      "verdict": "ALREADY_PATCHED",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "mu-basecore-202302-head",
+      "candidate_id": "mu-basecore-release-202302",
+      "repo_slug": "microsoft/mu_basecore",
+      "ref": "c1d27ab80d0e493f735c527edf559b9662c9a14c",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_post",
+      "normalized_text_hash": "4a2a53112c8eb6d2",
+      "stratum": "exact_or_ast_post",
+      "manual_patch_state": "patched-equivalent",
+      "verdict": "ALREADY_PATCHED",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "mu-basecore-release-202511",
+      "candidate_id": "mu-basecore-release-202511",
+      "repo_slug": "microsoft/mu_basecore",
+      "ref": "5315549216a14e8b0f433af7012a99d6476afc31",
+      "cve": "CVE-2023-45234",
+      "function": "PxeBcHandleDhcp6Offer",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_post",
+      "normalized_text_hash": "4a2a53112c8eb6d2",
+      "stratum": "exact_or_ast_post",
+      "manual_patch_state": "patched-equivalent",
+      "verdict": "ALREADY_PATCHED",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "appendix"
+    },
+    {
+      "target_id": "worproject-sdmmc-dev",
+      "candidate_id": "worproject-sdmmc-dev",
+      "repo_slug": "worproject/edk2",
+      "ref": "eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e",
+      "cve": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "repository_eligibility_class": "fork-network:eligible",
+      "repository_kind": "fork-network",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_pre",
+      "normalized_text_hash": "6f0d224034f44724",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "live",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "timberland-sig-1.0-final",
+      "candidate_id": "timberland-sig-1.0-final",
+      "repo_slug": "timberland-sig/edk2",
+      "ref": "a39eaf80e9b2234e385277ae893ac4f7322c0619",
+      "cve": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "repository_eligibility_class": "fork-network:eligible",
+      "repository_kind": "fork-network",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_pre",
+      "normalized_text_hash": "6f0d224034f44724",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "dasharo-main",
+      "candidate_id": "dasharo-main",
+      "repo_slug": "Dasharo/edk2",
+      "ref": "0655f6f1831d6ef2f26db1c5b6a40e8b06a98496",
+      "cve": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "exact_pre",
+      "normalized_text_hash": "6f0d224034f44724",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "system76-vendor",
+      "candidate_id": "system76-vendor",
+      "repo_slug": "system76/edk2",
+      "ref": "d542d4d0b13566f768af450fe2c66f6d812c67fa",
+      "cve": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "repository_eligibility_class": "fork-network:eligible",
+      "repository_kind": "fork-network",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "ast_pre_equivalent",
+      "normalized_text_hash": "7cd222345d7ace29",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "linuxboot-uefipayload",
+      "candidate_id": "linuxboot-uefipayload",
+      "repo_slug": "linuxboot/edk2",
+      "ref": "e0c25066b7a457ad309f91f53fe139eba27e9fa3",
+      "cve": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "repository_eligibility_class": "fork-network:eligible",
+      "repository_kind": "fork-network",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "ast_pre_equivalent",
+      "normalized_text_hash": "7cd222345d7ace29",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "appendix"
+    },
+    {
+      "target_id": "macchiatobin-armada",
+      "candidate_id": "macchiatobin-armada",
+      "repo_slug": "andreiw/MacchiatoBin-edk2",
+      "ref": "c3e27eea55225962ef886cf0918f7ea813af2a2c",
+      "cve": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "ast_pre_equivalent",
+      "normalized_text_hash": "7cd222345d7ace29",
+      "stratum": "exact_or_ast_pre",
+      "manual_patch_state": "pre-patch",
+      "verdict": "VULNERABLE",
+      "confidence": "high",
+      "outcome": "correct",
+      "operational_class": "standard",
+      "inclusion_tier": "appendix"
+    },
+    {
+      "target_id": "audk-master-divergent",
+      "candidate_id": "audk-master-divergent",
+      "repo_slug": "acidanthera/audk",
+      "ref": "a77501f29dccb99679a92efb39783414ca700fb3",
+      "cve": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "divergent",
+      "normalized_text_hash": "0802433af659f550",
+      "stratum": "divergent_patched",
+      "manual_patch_state": "patched-equivalent",
+      "verdict": "UNCERTAIN",
+      "confidence": "low",
+      "outcome": "abstained",
+      "operational_class": "standard",
+      "inclusion_tier": "core"
+    },
+    {
+      "target_id": "mu-basecore-release-202511",
+      "candidate_id": "mu-basecore-release-202511",
+      "repo_slug": "microsoft/mu_basecore",
+      "ref": "5315549216a14e8b0f433af7012a99d6476afc31",
+      "cve": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "divergent",
+      "normalized_text_hash": "21d4410798dcfb77",
+      "stratum": "divergent_patched",
+      "manual_patch_state": "patched-equivalent",
+      "verdict": "UNCERTAIN",
+      "confidence": "low",
+      "outcome": "abstained",
+      "operational_class": "standard",
+      "inclusion_tier": "appendix"
+    },
+    {
+      "target_id": "audk-stable-202502",
+      "candidate_id": "audk-stable-202502",
+      "repo_slug": "acidanthera/audk",
+      "ref": "f57172652dc48efac882d0cde416676e4fe4f05a",
+      "cve": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "repository_eligibility_class": "standalone:eligible",
+      "repository_kind": "standalone",
+      "repository_lineage_status": "eligible",
+      "auto_relationship": "divergent",
+      "normalized_text_hash": "cfb4aa2e5b841b73",
+      "stratum": "divergent_pre_patch",
+      "manual_patch_state": "pre-patch",
+      "verdict": "UNCERTAIN",
+      "confidence": "low",
+      "outcome": "abstained",
+      "operational_class": "standard",
+      "inclusion_tier": "appendix"
+    }
+  ],
+  "benchmark_metrics": {
+    "scored_target_count": 20,
+    "classifier_target_count": 20,
+    "excluded_target_count": 0,
+    "exact_or_ast_pre_recognition": {
+      "count": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "exact_or_ast_post_recognition": {
+      "count": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "independent_backport_temporal_sequences": {
+      "unit_note": "one temporal sequence = one independent backport event observed as correlated pre/fix/head snapshots of a single repository lineage; snapshots are not independent backport events",
+      "sequences_correctly_ordered": {
+        "count": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "snapshot_classifications_correct": {
+        "count": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fix_event_recognition": {
+        "count": 1,
+        "total": 1,
+        "rate": 1.0
+      }
+    },
+    "independent_backport_recognition": {
+      "count": 3,
+      "total": 3,
+      "rate": 1.0,
+      "deprecated": true,
+      "replaced_by": "independent_backport_temporal_sequences",
+      "unit": "correlated snapshots of one backport event"
+    },
+    "divergent_patched_recognition": {
+      "count": 0,
+      "total": 2,
+      "rate": 0.0
+    },
+    "abstention": {
+      "count": 6,
+      "total": 20,
+      "rate": 0.3
+    },
+    "confidently_wrong": 0,
+    "results_by_repository": {
+      "distinct_repository_count": 8,
+      "repositories": {
+        "Dasharo/edk2": {
+          "target_count": 1,
+          "verdicts": {
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 1
+          }
+        },
+        "acidanthera/audk": {
+          "target_count": 4,
+          "verdicts": {
+            "ALREADY_PATCHED": 1,
+            "UNCERTAIN": 2,
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "abstained": 2,
+            "correct": 2
+          }
+        },
+        "andreiw/MacchiatoBin-edk2": {
+          "target_count": 2,
+          "verdicts": {
+            "UNCERTAIN": 1,
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "abstained": 1,
+            "correct": 1
+          }
+        },
+        "linuxboot/edk2": {
+          "target_count": 2,
+          "verdicts": {
+            "UNCERTAIN": 1,
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "abstained": 1,
+            "correct": 1
+          }
+        },
+        "microsoft/mu_basecore": {
+          "target_count": 5,
+          "verdicts": {
+            "ALREADY_PATCHED": 3,
+            "UNCERTAIN": 1,
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "abstained": 1,
+            "correct": 4
+          }
+        },
+        "system76/edk2": {
+          "target_count": 2,
+          "verdicts": {
+            "UNCERTAIN": 1,
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "abstained": 1,
+            "correct": 1
+          }
+        },
+        "timberland-sig/edk2": {
+          "target_count": 2,
+          "verdicts": {
+            "VULNERABLE": 2
+          },
+          "outcomes": {
+            "correct": 2
+          }
+        },
+        "worproject/edk2": {
+          "target_count": 2,
+          "verdicts": {
+            "VULNERABLE": 2
+          },
+          "outcomes": {
+            "correct": 2
+          }
+        }
+      }
+    },
+    "results_by_cve": {
+      "CVE-2023-45234": {
+        "function": "PxeBcHandleDhcp6Offer",
+        "target_count": 11,
+        "verdicts": {
+          "ALREADY_PATCHED": 4,
+          "UNCERTAIN": 3,
+          "VULNERABLE": 4
+        },
+        "outcomes": {
+          "abstained": 3,
+          "correct": 8
+        }
+      },
+      "CVE-2024-38797": {
+        "function": "HashPeImageByType",
+        "target_count": 9,
+        "verdicts": {
+          "UNCERTAIN": 3,
+          "VULNERABLE": 6
+        },
+        "outcomes": {
+          "abstained": 3,
+          "correct": 6
+        }
+      }
+    },
+    "core_vs_appendix": {
+      "appendix": {
+        "target_count": 8,
+        "verdicts": {
+          "ALREADY_PATCHED": 1,
+          "UNCERTAIN": 4,
+          "VULNERABLE": 3
+        },
+        "outcomes": {
+          "abstained": 4,
+          "correct": 4
+        }
+      },
+      "core": {
+        "target_count": 12,
+        "verdicts": {
+          "ALREADY_PATCHED": 3,
+          "UNCERTAIN": 2,
+          "VULNERABLE": 7
+        },
+        "outcomes": {
+          "abstained": 2,
+          "correct": 10
+        }
+      }
+    },
+    "dependence_and_cluster_structure": {
+      "sampling_note": "purposive, stratum-filling cohort; byte-identical and upstream-identical function contents recur across repositories, and several rows are correlated snapshots of one lineage. Row-level rates describe this cohort only and do not estimate population-level downstream accuracy.",
+      "raw_target_count": 20,
+      "unique_content_count": 8,
+      "distinct_repository_count": 8,
+      "unique_content_by_cve": {
+        "CVE-2023-45234": 3,
+        "CVE-2024-38797": 5
+      },
+      "duplicated_content_clusters": {
+        "CVE-2023-45234/4a2a53112c8e": [
+          "audk-master-divergent",
+          "mu-basecore-202302-fix",
+          "mu-basecore-202302-head",
+          "mu-basecore-release-202511"
+        ],
+        "CVE-2023-45234/d07297ba0452": [
+          "linuxboot-uefipayload",
+          "macchiatobin-armada",
+          "system76-vendor"
+        ],
+        "CVE-2023-45234/e9ca4ba2b21a": [
+          "audk-stable-202311",
+          "mu-basecore-202302-pre",
+          "timberland-sig-1.0-final",
+          "worproject-sdmmc-dev"
+        ],
+        "CVE-2024-38797/6f0d224034f4": [
+          "dasharo-main",
+          "timberland-sig-1.0-final",
+          "worproject-sdmmc-dev"
+        ],
+        "CVE-2024-38797/7cd222345d7a": [
+          "linuxboot-uefipayload",
+          "macchiatobin-armada",
+          "system76-vendor"
+        ]
+      },
+      "repository_cve_clusters": {
+        "Dasharo/edk2/CVE-2024-38797": {
+          "target_ids": [
+            "dasharo-main"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 1
+          }
+        },
+        "acidanthera/audk/CVE-2023-45234": {
+          "target_ids": [
+            "audk-master-divergent",
+            "audk-stable-202311"
+          ],
+          "target_count": 2,
+          "verdicts": {
+            "ALREADY_PATCHED": 1,
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 2
+          }
+        },
+        "acidanthera/audk/CVE-2024-38797": {
+          "target_ids": [
+            "audk-master-divergent",
+            "audk-stable-202502"
+          ],
+          "target_count": 2,
+          "verdicts": {
+            "UNCERTAIN": 2
+          },
+          "outcomes": {
+            "abstained": 2
+          }
+        },
+        "andreiw/MacchiatoBin-edk2/CVE-2023-45234": {
+          "target_ids": [
+            "macchiatobin-armada"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "UNCERTAIN": 1
+          },
+          "outcomes": {
+            "abstained": 1
+          }
+        },
+        "andreiw/MacchiatoBin-edk2/CVE-2024-38797": {
+          "target_ids": [
+            "macchiatobin-armada"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 1
+          }
+        },
+        "linuxboot/edk2/CVE-2023-45234": {
+          "target_ids": [
+            "linuxboot-uefipayload"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "UNCERTAIN": 1
+          },
+          "outcomes": {
+            "abstained": 1
+          }
+        },
+        "linuxboot/edk2/CVE-2024-38797": {
+          "target_ids": [
+            "linuxboot-uefipayload"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 1
+          }
+        },
+        "microsoft/mu_basecore/CVE-2023-45234": {
+          "target_ids": [
+            "mu-basecore-202302-fix",
+            "mu-basecore-202302-head",
+            "mu-basecore-202302-pre",
+            "mu-basecore-release-202511"
+          ],
+          "target_count": 4,
+          "verdicts": {
+            "ALREADY_PATCHED": 3,
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 4
+          }
+        },
+        "microsoft/mu_basecore/CVE-2024-38797": {
+          "target_ids": [
+            "mu-basecore-release-202511"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "UNCERTAIN": 1
+          },
+          "outcomes": {
+            "abstained": 1
+          }
+        },
+        "system76/edk2/CVE-2023-45234": {
+          "target_ids": [
+            "system76-vendor"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "UNCERTAIN": 1
+          },
+          "outcomes": {
+            "abstained": 1
+          }
+        },
+        "system76/edk2/CVE-2024-38797": {
+          "target_ids": [
+            "system76-vendor"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 1
+          }
+        },
+        "timberland-sig/edk2/CVE-2023-45234": {
+          "target_ids": [
+            "timberland-sig-1.0-final"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 1
+          }
+        },
+        "timberland-sig/edk2/CVE-2024-38797": {
+          "target_ids": [
+            "timberland-sig-1.0-final"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 1
+          }
+        },
+        "worproject/edk2/CVE-2023-45234": {
+          "target_ids": [
+            "worproject-sdmmc-dev"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 1
+          }
+        },
+        "worproject/edk2/CVE-2024-38797": {
+          "target_ids": [
+            "worproject-sdmmc-dev"
+          ],
+          "target_count": 1,
+          "verdicts": {
+            "VULNERABLE": 1
+          },
+          "outcomes": {
+            "correct": 1
+          }
+        }
+      },
+      "temporal_lineage_clusters": {
+        "mu-basecore-release-202302/CVE-2023-45234": [
+          "mu-basecore-202302-fix",
+          "mu-basecore-202302-head",
+          "mu-basecore-202302-pre"
+        ]
+      }
+    }
+  },
+  "public_safe_check": {
+    "artifacts_scanned": 80,
+    "leak_hits": [],
+    "public_safe_nulled_problems": []
+  },
+  "verification": {
+    "expectation_failures": [],
+    "cli_exit_mismatches": []
+  }
+}

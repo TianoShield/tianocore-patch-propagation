@@ -1,0 +1,137 @@
+[
+  {
+    "schema_version": "0.2",
+    "run_id": "deterministic-stage2-real-candidate-pxe",
+    "generated_at": "1970-01-01T00:00:00Z",
+    "mode": "advisory",
+    "patch": {
+      "id": "CVE-2023-45234-stage2-kraxel-edk2",
+      "function": "PxeBcHandleDhcp6Offer",
+      "title": "Stage 2 real downstream candidate: kraxel/edk2 PxeBcHandleDhcp6Offer",
+      "file": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+      "advisory_ids": [
+        "CVE-2023-45234"
+      ],
+      "upstream_pre_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^",
+      "upstream_post_commit": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+      "upstream_pr": "https://github.com/tianocore/edk2/pull/5352"
+    },
+    "inputs": {
+      "manifest_path": null,
+      "upstream_pre": null,
+      "upstream_post": null
+    },
+    "targets": [
+      {
+        "id": "kraxel-pre",
+        "verdict": "VULNERABLE",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "645e91f8f4335971",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "VULNERABLE",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream pre-patch (identifier-insensitive)"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "082075858573722c",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_PRE_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/kraxel/edk2",
+        "ref": "7c0ad2c33810ead45b7919f8f8d0e282dae52e71",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Confirm affected status; review support scope and whether to propagate/backport the upstream fix.",
+        "limitations": []
+      },
+      {
+        "id": "kraxel-post",
+        "verdict": "ALREADY_PATCHED",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream post-patch"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "7ca3c2e9be7f297c",
+              "pre_hash": "d0965ee1855f8312",
+              "post_hash": "928dd6f37afdf923",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "ALREADY_PATCHED",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream post-patch"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "f2ce258a92b9f7d4",
+              "pre_hash": "082075858573722c",
+              "post_hash": "f2ce258a92b9f7d4",
+              "reason_code": "NORMALIZED_AST_MATCHES_POST_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/kraxel/edk2",
+        "ref": "1b53515d53d303166b2bbd31e2cc7f16fd0aecd7",
+        "source_path": "NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Verify branch/release/advisory metadata includes this target if needed.",
+        "limitations": []
+      }
+    ],
+    "summary": {
+      "VULNERABLE": 1,
+      "ALREADY_PATCHED": 1,
+      "NOT_APPLICABLE": 0,
+      "UNCERTAIN": 0
+    },
+    "limitations": [
+      "Tool confidence describes matcher evidence on the prepared file only; it is not confidence in exploitability, severity, patch correctness, repository-wide applicability, or release obligation.",
+      "Prepared-input analysis only; upstream inputs are extracted shims, not buildable EDK2 files. Target discovery/setup is measured separately."
+    ]
+  }
+]

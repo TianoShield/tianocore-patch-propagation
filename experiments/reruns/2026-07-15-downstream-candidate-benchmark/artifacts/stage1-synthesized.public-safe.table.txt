@@ -1,0 +1,12 @@
+
+=== Patch propagation report: CVE-2024-38797 (HashPeImageByType) ===
+  upstream pre : 5f08635ee7c176f78f788aa6528b43f18536a80b^
+  upstream post: 5f08635ee7c176f78f788aa6528b43f18536a80b
+
+  target                                       source path  verdict           analyzer      conf  
+  -------------------------------------------  -----------  ----------------  ------------  ------
+  verbatim-vulnerable (local prepared input)   —            VULNERABLE        text          high  
+  renamed-vulnerable (local prepared input)    —            VULNERABLE        tree-sitter   high  
+  reordered-vulnerable (local prepared input)  —            VULNERABLE        text          high  
+
+  Summary: 3 VULNERABLE

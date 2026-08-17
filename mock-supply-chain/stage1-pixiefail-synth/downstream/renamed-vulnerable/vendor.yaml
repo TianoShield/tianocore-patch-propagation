@@ -1,0 +1,4 @@
+id: renamed-vulnerable
+semantic_case: renamed-locals
+expected_verdict: VULNERABLE
+source: synthesized from pre (1b53515^) with renamed locals

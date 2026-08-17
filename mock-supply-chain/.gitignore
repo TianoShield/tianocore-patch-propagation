@@ -1,0 +1,4 @@
+# SPIDER preprocessing produces these alongside source files; never commit.
+preprocessed_*
+results/
+*.log

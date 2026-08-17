@@ -1,0 +1,23 @@
+schema_version: 0.1
+patch:
+  id: CVE-2024-38797
+  title: "SecurityPkg: Out of bound read in HashPeImageByType()"
+  upstream_pre_commit:  "5f08635ee7c176f78f788aa6528b43f18536a80b^"
+  upstream_post_commit: "5f08635ee7c176f78f788aa6528b43f18536a80b"
+  upstream_backport_twin: "2dcdb41b564aa3cb846644b4b1722a0b3ae5e06b"
+  file: "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c"
+  function: "HashPeImageByType"
+  diff_size_loc: 2
+upstream:
+  pre:  upstream/pre/HashPeImageByType.c
+  post: upstream/post/HashPeImageByType.c
+vendors:
+  - id: backport-twin
+    path: downstream/backport-twin
+    semantic_case: verbatim-backport
+    expected_verdict: ALREADY_PATCHED
+  - id: function-absent
+    path: downstream/function-absent
+    semantic_case: function-absent
+    expected_verdict: NOT_APPLICABLE
+  # Stage 1 synthesized vendors (renamed/reordered) to be added next session.

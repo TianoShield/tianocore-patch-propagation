@@ -1,0 +1,141 @@
+[
+  {
+    "schema_version": "0.2",
+    "run_id": "deterministic-stage2-real-candidate-hashpe",
+    "generated_at": "1970-01-01T00:00:00Z",
+    "mode": "advisory",
+    "patch": {
+      "id": "CVE-2024-38797-stage2-mu-tiano-plus",
+      "function": "HashPeImageByType",
+      "title": "Stage 2 real downstream candidate: mu_tiano_plus HashPeImageByType",
+      "file": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+      "advisory_ids": [
+        "CVE-2024-38797"
+      ],
+      "upstream_pre_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b^",
+      "upstream_post_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b",
+      "upstream_pr": null
+    },
+    "inputs": {
+      "manifest_path": null,
+      "upstream_pre": null,
+      "upstream_post": null
+    },
+    "targets": [
+      {
+        "id": "mu-tiano-plus-parent",
+        "verdict": "ALREADY_PATCHED",
+        "confidence": "high",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "AST-normalized match to upstream post-patch"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "00c74639297e6f35",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "ALREADY_PATCHED",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream post-patch"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "bde8b7f9f4cf9fb2",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NORMALIZED_AST_MATCHES_POST_PATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/microsoft/mu_tiano_plus",
+        "ref": "5c75dee26130ae6f425eaa85945bdc1269d34a5b^",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Verify branch/release/advisory metadata includes this target if needed.",
+        "limitations": []
+      },
+      {
+        "id": "mu-tiano-plus-post",
+        "verdict": "UNCERTAIN",
+        "confidence": "low",
+        "chosen_analyzer": "tree-sitter",
+        "evidence": [
+          "no AST-level match after identifier normalization",
+          "vendor hash=cbf73d7b694e5612 pre=aace07d66a2e18a2 post=bde8b7f9f4cf9fb2"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no text-level match; defer to AST analyzer"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "ca6404b89033d147",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NO_NORMALIZED_TEXT_MATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "UNCERTAIN",
+            "confidence": "low",
+            "evidence": [
+              "no AST-level match after identifier normalization",
+              "vendor hash=cbf73d7b694e5612 pre=aace07d66a2e18a2 post=bde8b7f9f4cf9fb2"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "cbf73d7b694e5612",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NO_NORMALIZED_AST_MATCH"
+            }
+          }
+        ],
+        "repo": "https://github.com/microsoft/mu_tiano_plus",
+        "ref": "5c75dee26130ae6f425eaa85945bdc1269d34a5b",
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Manual review required; consider semantic escalation if this blocks a real downstream decision.",
+        "limitations": [
+          "UNCERTAIN means the analyzers could not classify confidently; it does not mean the target is safe."
+        ]
+      }
+    ],
+    "summary": {
+      "VULNERABLE": 0,
+      "ALREADY_PATCHED": 1,
+      "NOT_APPLICABLE": 0,
+      "UNCERTAIN": 1
+    },
+    "limitations": [
+      "Tool confidence describes matcher evidence on the prepared file only; it is not confidence in exploitability, severity, patch correctness, repository-wide applicability, or release obligation.",
+      "Prepared-input analysis only; upstream inputs are extracted shims, not buildable EDK2 files. Target discovery/setup is measured separately."
+    ]
+  }
+]

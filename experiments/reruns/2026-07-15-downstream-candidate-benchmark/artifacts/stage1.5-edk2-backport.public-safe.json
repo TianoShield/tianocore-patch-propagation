@@ -1,0 +1,138 @@
+[
+  {
+    "schema_version": "0.2",
+    "run_id": "deterministic-stage1.5-edk2-backport",
+    "generated_at": "1970-01-01T00:00:00Z",
+    "mode": "advisory",
+    "patch": {
+      "id": "CVE-2024-38797",
+      "function": "HashPeImageByType",
+      "title": "SecurityPkg: Out of bound read in HashPeImageByType()",
+      "file": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+      "advisory_ids": [],
+      "upstream_pre_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b^",
+      "upstream_post_commit": "5f08635ee7c176f78f788aa6528b43f18536a80b",
+      "upstream_pr": null
+    },
+    "inputs": {
+      "manifest_path": null,
+      "upstream_pre": null,
+      "upstream_post": null
+    },
+    "targets": [
+      {
+        "id": "backport-twin",
+        "verdict": "ALREADY_PATCHED",
+        "confidence": "high",
+        "chosen_analyzer": "text",
+        "evidence": [
+          "text-normalized match to upstream post-patch"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "ALREADY_PATCHED",
+            "confidence": "high",
+            "evidence": [
+              "text-normalized match to upstream post-patch"
+            ],
+            "diagnostics": {
+              "function_present": true,
+              "vendor_hash": "ce7bd8a3f764d772",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "NORMALIZED_TEXT_MATCHES_POST_PATCH"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "ALREADY_PATCHED",
+            "confidence": "high",
+            "evidence": [
+              "AST-normalized match to upstream post-patch"
+            ],
+            "diagnostics": {
+              "function_found": true,
+              "vendor_hash": "bde8b7f9f4cf9fb2",
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "NORMALIZED_AST_MATCHES_POST_PATCH"
+            }
+          }
+        ],
+        "repo": null,
+        "ref": null,
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "Verify branch/release/advisory metadata includes this target if needed.",
+        "limitations": []
+      },
+      {
+        "id": "function-absent",
+        "verdict": "NOT_APPLICABLE",
+        "confidence": "high",
+        "chosen_analyzer": "text+tree-sitter",
+        "evidence": [
+          "function `HashPeImageByType` not present in the prepared target file",
+          "function `HashPeImageByType` not found by tree-sitter in the prepared target file"
+        ],
+        "analyzer_results": [
+          {
+            "analyzer": "text",
+            "verdict": "NOT_APPLICABLE",
+            "confidence": "high",
+            "evidence": [
+              "function `HashPeImageByType` not present in the prepared target file"
+            ],
+            "diagnostics": {
+              "function_present": false,
+              "vendor_hash": "4ddc757d6cf93694",
+              "pre_hash": "54adf99d66b58023",
+              "post_hash": "ce7bd8a3f764d772",
+              "reason_code": "FUNCTION_ABSENT_IN_PREPARED_FILE"
+            }
+          },
+          {
+            "analyzer": "tree-sitter",
+            "verdict": "NOT_APPLICABLE",
+            "confidence": "high",
+            "evidence": [
+              "function `HashPeImageByType` not found by tree-sitter in the prepared target file"
+            ],
+            "diagnostics": {
+              "function_found": false,
+              "vendor_hash": null,
+              "pre_hash": "aace07d66a2e18a2",
+              "post_hash": "bde8b7f9f4cf9fb2",
+              "reason_code": "FUNCTION_ABSENT_IN_PREPARED_FILE"
+            }
+          }
+        ],
+        "repo": null,
+        "ref": null,
+        "source_path": "SecurityPkg/Library/DxeImageVerificationLib/DxeImageVerificationLib.c",
+        "local_path": null,
+        "semantic_case": null,
+        "expected_verdict": null,
+        "matches_expectation": null,
+        "recommended_human_action": "No patch action suggested for this prepared target file; confirm the candidate file and repository search scope before closing the target.",
+        "limitations": [
+          "NOT_APPLICABLE means the affected function was absent from the provided prepared target file. It does not establish repository-wide absence and does not prove the vulnerability is globally irrelevant."
+        ]
+      }
+    ],
+    "summary": {
+      "VULNERABLE": 0,
+      "ALREADY_PATCHED": 1,
+      "NOT_APPLICABLE": 1,
+      "UNCERTAIN": 0
+    },
+    "limitations": [
+      "Tool confidence describes matcher evidence on the prepared file only; it is not confidence in exploitability, severity, patch correctness, repository-wide applicability, or release obligation.",
+      "Prepared-input analysis only; upstream inputs are extracted shims, not buildable EDK2 files. Target discovery/setup is measured separately."
+    ]
+  }
+]

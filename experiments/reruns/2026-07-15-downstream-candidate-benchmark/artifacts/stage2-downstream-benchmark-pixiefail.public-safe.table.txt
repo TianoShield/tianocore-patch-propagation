@@ -1,0 +1,20 @@
+
+=== Patch propagation report: CVE-2023-45234-stage2-downstream-benchmark (PxeBcHandleDhcp6Offer) ===
+  upstream pre : 1b53515d53d303166b2bbd31e2cc7f16fd0aecd7^
+  upstream post: 1b53515d53d303166b2bbd31e2cc7f16fd0aecd7
+
+  target                                                              source path                           verdict           analyzer      conf  
+  ------------------------------------------------------------------  ------------------------------------  ----------------  ------------  ------
+  worproject/edk2@eca8aaebb3ec6e4707a8e5765dd372feb5bbee6e            NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  VULNERABLE        tree-sitter   high  
+  timberland-sig/edk2@a39eaf80e9b2234e385277ae893ac4f7322c0619        NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  VULNERABLE        tree-sitter   high  
+  acidanthera/audk@650eb934f1999218202f5ac20f64f2b1d2b85781           NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  VULNERABLE        tree-sitter   high  
+  microsoft/mu_basecore@69ca9315e61353e0fb8a572aa9ff07c717540eac      NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  VULNERABLE        tree-sitter   high  
+  system76/edk2@d542d4d0b13566f768af450fe2c66f6d812c67fa              NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  UNCERTAIN         tree-sitter   low   
+  linuxboot/edk2@e0c25066b7a457ad309f91f53fe139eba27e9fa3             NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  UNCERTAIN         tree-sitter   low   
+  andreiw/MacchiatoBin-edk2@c3e27eea55225962ef886cf0918f7ea813af2a2c  NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  UNCERTAIN         tree-sitter   low   
+  acidanthera/audk@a77501f29dccb99679a92efb39783414ca700fb3           NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  ALREADY_PATCHED   tree-sitter   high  
+  microsoft/mu_basecore@f44f0fef6e79c7cf4aa88df38ff03216b80b47fd      NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  ALREADY_PATCHED   tree-sitter   high  
+  microsoft/mu_basecore@c1d27ab80d0e493f735c527edf559b9662c9a14c      NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  ALREADY_PATCHED   tree-sitter   high  
+  microsoft/mu_basecore@5315549216a14e8b0f433af7012a99d6476afc31      NetworkPkg/UefiPxeBcDxe/PxeBcDhcp6.c  ALREADY_PATCHED   tree-sitter   high  
+
+  Summary: 4 VULNERABLE, 4 ALREADY_PATCHED, 3 UNCERTAIN

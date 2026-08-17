@@ -1,0 +1,4 @@
+id: extra-statement
+semantic_case: extra-noop-statement
+expected_verdict: UNCERTAIN
+source: synthesized from pre (1b53515^) with an extra harmless local statement
